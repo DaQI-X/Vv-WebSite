@@ -1,0 +1,10 @@
+{
+  "publishOn": "2026-12-25",
+  "slug": "editor-handoff",
+  "key": "handoff",
+  "metaKey": "handoff",
+  "minutes": 7,
+  "icon": "🎬",
+  "category": "workflow",
+  "related": ["srt-editing", "term-list"]
+}

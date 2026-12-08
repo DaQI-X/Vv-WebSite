@@ -1,0 +1,75 @@
+{
+  "guides": {
+    "handoff": {
+      "title": "Handing subtitles to the edit: a workflow with Premiere and CapCut",
+      "lead": "The subtitles get proofed here; the picture gets finished on someone else's timeline. This guide covers which of the six export formats to hand over, what to run before you do, how to rescue the timing when the edit moves, and how to keep the archive and the aired version from fighting.",
+      "fit": "For: people who proof their own subtitles but cut the picture somewhere else",
+      "s1Title": "Six exports, three you actually hand over",
+      "s1Lead": "The export menu offers six formats: srt, vtt, tsv, txt, json, md. In practice the first three are what editors receive; the other three have their place, just not on an editing timeline.",
+      "s1SrtLabel": "SRT: the workhorse",
+      "s1SrtText": "Premiere and CapCut both import SRT as a subtitle track, subject to whatever the version on your machine actually supports. SRT also carries the least: index, in/out timecodes, text. The simpler the format, the less that can go wrong between tools.",
+      "s1VttLabel": "VTT: for web players",
+      "s1VttText": "Deliveries that go straight to a web player use VTT, which can carry position and style cues. Those are exactly the two things SRT has no room for, so pick the destination first and the format follows. Do not convert back and forth.",
+      "s1TsvLabel": "TSV: for people, not software",
+      "s1TsvText": "TSV is a table: one row per cue, start timecode only, no end. It is for checking order and pacing in a spreadsheet or pasting into a rundown, not for importing into anything.",
+      "s1Note": "The remaining three: TXT is plain text for reference scripts and keeping copies; JSON keeps numeric seconds for scripts of your own; MD floors timecodes to whole seconds, readable but not re-importable.",
+      "s2Title": "Before the handoff: run vv check once",
+      "s2Lead": "The most wasteful rework is the editor importing the track and discovering the subtitles brought their own defects.",
+      "s2CheckLabel": "Run the check",
+      "s2CheckText": "vv check takes one command and a few seconds. Reversed timings, overlapping neighbours, VTT with a dot where the comma belongs, replacement-character garbage: error level in every preset, blocked regardless of what else you configured.",
+      "s2PresetLabel": "Pick the preset",
+      "s2PresetText": "Broadcast delivery runs broadcast-cn; platform delivery follows whatever the platform asks for; self-published work is fine on the default vv-default, which reports counts without blocking and sums each rule into one line.",
+      "s2FixLabel": "Fix here, then hand over",
+      "s2FixText": "Everything check reports gets fixed in this app before the handoff. The editing timeline is for cutting picture, not for repairing subtitles; fixing lines one by one on a subtitle track is slow and leaky.",
+      "s3Title": "When the edit moves: rescue it with a whole-track shift",
+      "s3Lead": "The most common accident after a handoff: the editor trims a few seconds off the opening, or swaps in a new cold open, and from that point the whole subtitle track sits off the audio.",
+      "s3SymptomLabel": "Confirm the symptom first",
+      "s3SymptomText": "Everything early or late by the same amount is a shifted axis. Only some cues off is not a shift, it is a re-ordered cut. The two get different fixes, so tell them apart before touching anything.",
+      "s3ShiftLabel": "Shift the whole track",
+      "s3ShiftText": "The timeline panel's axis offset takes one number in seconds and moves every cue together. Dragging dozens of cues into place by hand never lands as even as one whole-track shift.",
+      "s3UndoLabel": "Shifts are reversible",
+      "s3UndoText": "Enter the opposite number and you are back where you started, no residue. Try two seconds first to confirm the direction, then enter the full amount.",
+      "s4Title": "After a re-cut: diff the reference script to see what changed",
+      "s4Lead": "A re-cut moves more than timecodes; the narration may have been re-recorded or the sentence order swapped.",
+      "s4DiffLabel": "Diff against the new script",
+      "s4DiffText": "Feed the new cut's narration or a rough transcription in as the reference script and run the word-level diff once. The diff panel lists additions, deletions and changes, so the cues whose wording no longer matches the picture stand out line by line.",
+      "s4AcceptLabel": "Accepting is per segment",
+      "s4AcceptText": "Proposed changes are accepted or skipped whole-segment; the app never edits a character on its own. What stays and what changes is always your click.",
+      "s4RecheckLabel": "Re-run check afterwards",
+      "s4RecheckText": "New wording means new line widths and dwell times. Run vv check against the preset thresholds once more, and only hand over version two after it passes.",
+      "s5Title": "Naming and archive: keep the two versions from fighting",
+      "s5Lead": "The real trouble with handoffs is not technical. It is nobody being able to say, six months on, which SRT is the one that aired.",
+      "s5NameLabel": "Date and version in the filename",
+      "s5NameText": "Something like evening-news_20261225_v2.srt. Avoid \"final\" and \"latest\": the day the folder holds eight finals, those words stop telling anything apart.",
+      "s5ArchiveLabel": "The archive follows the aired version",
+      "s5ArchiveText": "Archived subtitles stay as they aired and are not corrected backwards. Mistakes found later go into a new version; the historical file records what went out that day.",
+      "s5HandoffLabel": "What to hand over each time",
+      "s5HandoffText": "Always the currently active version, plus one line of context: which cut of the picture it matches. Subtitle and picture versions get locked together as a pair, or the next axis shift cannot even be diagnosed.",
+      "faq": {
+        "pr": {
+          "q": "Does Premiere only take SRT?",
+          "a": "This side offers six formats; which ones an editing package accepts is up to each vendor and version, so trust the actual import result. In practice SRT has the widest compatibility. When an import fails, check the timecode format first: SRT separates milliseconds with a comma, and a dot there makes it something else."
+        },
+        "jianying": {
+          "q": "Can CapCut's own recognition replace the proofing pass?",
+          "a": "Every tool's first-pass recognition carries errors; CapCut's strength is recognising and cutting on the timeline. This app picks up the second half: reference diff, preset checks, whole-track shift, turning a draft into a broadcast script. The two are upstream and downstream of each other, not alternatives."
+        },
+        "offset": {
+          "q": "The editor says the subtitles are seconds off; on my side they look fine. Who is right?",
+          "a": "Possibly both: you are looking at the picture and subtitles as exported, the editor at a re-cut timeline. Align the picture versions first, confirm it is a whole-track shift, then shift. Until the cause is clear, change nothing."
+        },
+        "archive": {
+          "q": "The editor's final cut has two fewer lines than the aired version. Which subtitles are correct?",
+          "a": "Each is correct for its own version: the archive follows what aired, the final cut gets its own file. Neither overwrites the other. Six months from now, whoever pulls the old episode needs the subtitles that match that cut of the picture."
+        }
+      }
+    }
+  },
+  "meta": {
+    "handoff": {
+      "title": "Subtitle handoff: working with Premiere and CapCut without rework",
+      "description": "Which export format to hand the editor after proofing, running vv check before the handoff, rescuing shifted timings with a whole-track offset after a re-cut, diffing the reference script for wording changes, and keeping archive and aired versions separate.",
+      "keywords": "subtitle handoff, Premiere subtitle import, CapCut subtitles, SRT export, timing offset, subtitle versioning"
+    }
+  }
+}
