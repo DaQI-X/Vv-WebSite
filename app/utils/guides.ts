@@ -1,10 +1,11 @@
 /** 指南清单：枢纽页卡片与文章页「相关指南」共用同一份，slug 即路由 /guides/<slug> */
-export const GUIDE_UPDATED = '2026-11-12'
-
 export const GUIDES = [
-  { slug: 'video-to-subtitles', key: 'video', minutes: 6, icon: '🎬' },
-  { slug: 'srt-editing', key: 'srt', minutes: 7, icon: '⏱️' },
-  { slug: 'podcast-transcription', key: 'podcast', minutes: 5, icon: '🎙️' },
+  { slug: 'video-to-subtitles', key: 'video', category: 'start', minutes: 6, icon: '🎬', updated: '2026-11-12' },
+  { slug: 'podcast-transcription', key: 'podcast', category: 'start', minutes: 5, icon: '🎙️', updated: '2026-11-12' },
+  { slug: 'srt-editing', key: 'srt', category: 'subtitle', minutes: 7, icon: '⏱️', updated: '2026-11-12' },
 ] as const
+
+/** 枢纽页的分组顺序；没有文章的分类不渲染，新文章只要填对 category 就自动落位 */
+export const GUIDE_CATEGORIES = ['start', 'subtitle', 'workflow', 'check']
 
 export type GuideSlug = (typeof GUIDES)[number]['slug']

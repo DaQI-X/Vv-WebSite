@@ -3,12 +3,7 @@
     <div class="pt-24 pb-16">
       <div class="max-w-3xl mx-auto px-6">
         <div class="mb-10">
-          <NuxtLink :to="localePath('/')" class="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors mb-4">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-            </svg>
-            {{ t('common.backHome') }}
-          </NuxtLink>
+          <BreadcrumbNav :items="[{ label: t('crumb.home'), to: localePath('/') }, { label: t('crumb.try') }]" />
           <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">{{ t('try.title') }}</h1>
           <p class="text-gray-500 dark:text-gray-400 leading-relaxed">{{ t('try.lead') }}</p>
         </div>
@@ -143,6 +138,64 @@
           </div>
         </div>
 
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">{{ t('try.specTitle') }}</h2>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-5">{{ t('try.specLead') }}</p>
+          <dl class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+            <div
+              v-for="id in specRows"
+              :key="id"
+              class="flex flex-col sm:flex-row sm:gap-4 gap-1 px-5 py-3.5 border-b border-gray-100 dark:border-gray-800 last:border-b-0"
+            >
+              <dt class="shrink-0 sm:w-32 text-sm font-semibold text-gray-900 dark:text-white">{{ t(`try.specLabel.${id}`) }}</dt>
+              <dd class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ t(`try.spec.${id}`) }}</dd>
+            </div>
+          </dl>
+          <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mt-3">{{ t('try.specRtfNote') }}</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">{{ t('try.diffTitle') }}</h2>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-5">{{ t('try.diffLead') }}</p>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[560px]">
+              <thead>
+                <tr class="border-b border-gray-200 dark:border-gray-700">
+                  <th class="text-left py-3 px-3 text-sm font-medium text-gray-500 dark:text-gray-400">{{ t('try.diffThItem') }}</th>
+                  <th class="text-left py-3 px-3 text-sm font-medium text-gray-500 dark:text-gray-400">{{ t('try.diffThDemo') }}</th>
+                  <th class="text-left py-3 px-3 text-sm font-bold text-brand-700 dark:text-brand-300">{{ t('try.diffThDesktop') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(id, i) in diffRows" :key="id" :class="i % 2 === 0 ? 'bg-gray-50/50 dark:bg-gray-900/50' : ''">
+                  <td class="py-3 px-3 text-sm font-medium text-gray-700 dark:text-gray-300 align-top whitespace-nowrap">{{ t(`try.diff.${id}.label`) }}</td>
+                  <td class="py-3 px-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed align-top">{{ t(`try.diff.${id}.web`) }}</td>
+                  <td class="py-3 px-3 text-sm text-gray-700 dark:text-gray-300 leading-relaxed align-top">{{ t(`try.diff.${id}.app`) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">{{ t('try.fixTitle') }}</h2>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-5">{{ t('try.fixLead') }}</p>
+          <ol class="space-y-3">
+            <li v-for="(id, i) in fixRows" :key="id" class="flex items-start gap-3 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+              <span class="w-6 h-6 bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">{{ i + 1 }}</span>
+              <div>
+                <div class="font-semibold text-gray-900 dark:text-white mb-1">{{ t(`try.fix.${id}.title`) }}</div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ t(`try.fix.${id}.text`) }}</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="mt-12" id="faq">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-5">{{ t('try.faqTitle') }}</h2>
+          <FaqList prefix="try.faq" :ids="faqRows" />
+        </section>
+
         <AdSlot name="tryBottom" />
       </div>
     </div>
@@ -155,6 +208,11 @@ const localePath = useLocalePath();
 const { stage, busy, errorKey, errorDetail, audioSec, runMs, liveChars, dlLoaded, dlTotal, segments, isMobile, start, cancel, reset } = useTryAsr();
 
 const file = ref<File | null>(null);
+// 下面四组 id 与两份语言文件里 try.spec / try.diff / try.fix / try.faq 的子键一一对应，verify-site.mjs 会逐条查渲染结果
+const specRows = ['model', 'runtime', 'audio', 'download', 'cap', 'languages', 'export', 'speed'];
+const diffRows = ['duration', 'model', 'languages', 'formats', 'export', 'proofread', 'network', 'cli', 'voice', 'link'];
+const fixRows = ['lang', 'homophone', 'traditional', 'long'];
+const faqRows = ['model', 'upload', 'length', 'gap'];
 const lang = ref<'zh' | 'en'>(locale.value === 'en' ? 'en' : 'zh');
 const mb = (b: number) => (b / 1048576).toFixed(1);
 const clock = (s: number) => {

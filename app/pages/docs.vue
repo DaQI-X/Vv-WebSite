@@ -3,12 +3,7 @@
     <div class="pt-24 pb-16">
       <div class="max-w-6xl mx-auto px-6">
         <div class="mb-12">
-          <NuxtLink :to="localePath('/')" class="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:text-brand-400 dark:hover:text-brand-400 transition-colors mb-4">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-            </svg>
-            {{ t('common.backHome') }}
-          </NuxtLink>
+          <BreadcrumbNav :items="[{ label: t('crumb.home'), to: localePath('/') }, { label: t('nav.docs') }]" />
           <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">{{ t('docs.title') }}</h1>
           <p class="text-lg text-gray-500 dark:text-gray-400">{{ t('docs.subtitle') }}</p>
         </div>

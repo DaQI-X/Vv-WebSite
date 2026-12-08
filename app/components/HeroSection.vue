@@ -47,7 +47,7 @@
             </div>
             <div class="ml-auto flex items-center gap-2">
               <div class="w-32 h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                <div class="w-3/4 h-full bg-brand-500 rounded-full transition-all duration-1000"></div>
+                <div class="w-3/4 h-full bg-brand-500 rounded-full transition-[width] duration-1000"></div>
               </div>
               <span class="text-brand-600 dark:text-brand-400 text-sm font-medium">75%</span>
             </div>

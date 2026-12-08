@@ -1,0 +1,10 @@
+{
+  "publishOn": "2026-12-22",
+  "slug": "term-list",
+  "key": "termlist",
+  "metaKey": "termlist",
+  "minutes": 7,
+  "icon": "📇",
+  "category": "workflow",
+  "related": ["interview-cleanup", "srt-editing"]
+}

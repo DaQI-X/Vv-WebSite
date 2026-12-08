@@ -1,0 +1,164 @@
+{
+  "guides": {
+    "formats": {
+      "title": "SRT, VTT, ASS: one line of dialogue, three ways to write it",
+      "lead": "The formats do not differ in which one is newer or better. They differ in how much they can hold. Know which layer holds what, and you know which file to hand over.",
+      "fit": "For anyone handing subtitles to an editor, a platform or a web player",
+      "s1Title": "First: a subtitle file has to carry three things",
+      "s1Lead": "For a line to appear on screen it needs text and time. For it to look the way someone asked, it needs a third layer. The three formats are not three spellings of one thing - they cover different layers.",
+      "s1TextLabel": "Layer one: text and timeline",
+      "s1TextText": "Who says what, when. All three formats have this layer, and it is the one that cannot be missing. A file with text but no timeline (TXT, Markdown) is for whoever reads the script; it will not load onto an edit timeline.",
+      "s1TrackLabel": "Layer two: position and inline markup",
+      "s1TrackText": "Whether this line sits at the top or the bottom, which words are italic. WebVTT has a proper way to say it - settings after the timing line, line and align. ASS has its own alignment codes. SRT only has a handful of brace-shaped tags, and whether they work depends on the player.",
+      "s1StyleLabel": "Layer three: font, colour, animation",
+      "s1StyleText": "Size, outline, shadow, word-by-word reveal. Only ASS, and its parent SSA, write these into the file. When SRT or VTT is asked for this, all you get is the player's own default style, or burned-in pixels.",
+      "s2Title": "The same line in all three files",
+      "s2Lead": "Identical text, identical timing. Watch three things only: the header, how milliseconds are written, and whether position can be written at all.",
+      "s2CapSrt": "SRT: no header, counter plus timing line plus text",
+      "s2CapVtt": "WebVTT: must start with WEBVTT, dot for milliseconds, settings on the timing line",
+      "s2CapAss": "ASS: field order declared first, each Dialogue row names its style before the times",
+      "s2Sample": "So we went through the whole segment one more time.",
+      "s2Note": "In an ASS Dialogue row, the numbers before the text belong to the style layer: layer, fades, margins, reference. Ignore them for now - the dialogue is always after the last comma. That tail on a VTT timing line (line, align) is specific to that format; the same tail on an SRT line reads as a broken timestamp.",
+      "s3Title": "The differences, row by row",
+      "s3Lead": "The last row is the useful one: what falls off when you convert.",
+      "tbl": {
+        "thItem": "Aspect",
+        "thSrt": "SRT",
+        "thVtt": "WebVTT",
+        "thAss": "ASS",
+        "row": {
+          "header": {
+            "label": "File header",
+            "srt": "None, the first cue starts right away",
+            "vtt": "First line must be WEBVTT, or it is not this format",
+            "ass": "Needs a Script Info section and a Format row under Events"
+          },
+          "counter": {
+            "label": "Counter",
+            "srt": "One incrementing number per cue",
+            "vtt": "Not required",
+            "ass": "No counter, order comes from row order and layer"
+          },
+          "millis": {
+            "label": "Milliseconds",
+            "srt": "Comma: 00:00:01,200",
+            "vtt": "Dot: 00:00:01.200",
+            "ass": "Dot, and only to hundredths: 0:00:01.20"
+          },
+          "position": {
+            "label": "Position and alignment",
+            "srt": "Cannot be expressed",
+            "vtt": "line, align, position after the timing line",
+            "ass": "Margin fields plus alignment codes"
+          },
+          "markup": {
+            "label": "Inline markup",
+            "srt": "Italic and bold at best, player decides",
+            "vtt": "A full set, and browsers honour it",
+            "ass": "Override tags, the widest reach"
+          },
+          "style": {
+            "label": "Style sheet",
+            "srt": "None",
+            "vtt": "One STYLE block, few fields",
+            "ass": "Complete: font, colour, outline, animation"
+          },
+          "where": {
+            "label": "Where it usually goes",
+            "srt": "Editing software, platform uploads, subtitle sites",
+            "vtt": "The track element on a web page, browsers",
+            "ass": "Fansubs, danmaku, finished video with burned text"
+          },
+          "loss": {
+            "label": "What is lost converting to SRT",
+            "srt": "Itself",
+            "vtt": "Position, alignment, italic-style markup",
+            "ass": "Styles, position and animation all go; text and time remain"
+          }
+        }
+      },
+      "s4Title": "This app only does the first two layers",
+      "s4Lead": "Reading and checking, the code knows exactly two formats: SRT and VTT. ASS is neither generated nor parsed - the style layer is not done here.",
+      "s4DetectLabel": "Format comes from content, not the extension",
+      "s4DetectText": "If the first non-empty content starts with WEBVTT it is handled as WebVTT; otherwise it is SRT. A BOM at the start is stripped first, so a Notepad-saved UTF-8 file will not fool the check. A file named .srt that says WEBVTT inside gets judged as VTT, and that is correct: extensions are for people.",
+      "s4ParseLabel": "Timeline reading is looser than the spec, but hides nothing",
+      "s4ParseText": "Hours may be omitted, comma and dot are both accepted - only by reading them can the checker say which is wrong. Milliseconds are read as a fraction: 1,5 is 500 ms, not 5 ms, and digits past the third are dropped. A block that cannot be parsed is never quietly thrown away; it reaches the report with its line number. Dropping it would hide a subtitle that never makes it to screen.",
+      "s4ExportLabel": "Writing out: only two carry a timeline",
+      "s4ExportText": "Of the six export formats, SRT and VTT are subtitle tracks, both written as UTF-8 without a BOM. TSV, TXT, JSON and Markdown belong to the script side: proofreading, archiving, and anything a program has to read.",
+      "s4Note": "So: handing off to an edit means choosing between SRT and VTT. If you want ASS, take the SRT into another tool and add styles there - that step is not part of this app.",
+      "s5Title": "Six findings that come from the format",
+      "s5Lead": "Every one of these is text the checker actually prints. One line decides the level: will this stop a subtitle from reaching the screen at all?",
+      "chk": {
+        "Comma": {
+          "label": "A VTT millisecond written with a comma",
+          "level": "Error",
+          "text": "A WebVTT timestamp only takes a dot with three digits. Cues written with a comma are dropped whole by the browser: the page is not showing them badly, it is not showing them."
+        },
+        "Dot": {
+          "label": "An SRT millisecond written with a dot",
+          "level": "Warning",
+          "text": "SRT has no formal spec, so a dot plays fine on this machine and in most software. It bites when the file moves: a tool that splits on the comma reads those lines as broken timestamps. Switch back to a comma - the fix costs nothing."
+        },
+        "Digits": {
+          "label": "Milliseconds are not three digits",
+          "level": "Error in VTT, warning in SRT",
+          "text": "Written as 1,2, the missing digits count as zeros, so it means 200 ms rather than 20 ms. One file, two possible readings depending on the software. That kind of disagreement is hard to trace and turns into drifting timing in the finished cut."
+        },
+        "NoMs": {
+          "label": "No milliseconds written at all",
+          "level": "Warning",
+          "text": "Whole-second timings play, but the edge of that cue is up to a second short. In dense dialogue the missing second pushes into the next cue, which looks like two lines stacked."
+        },
+        "Setting": {
+          "label": "Position settings sitting on an SRT timing line",
+          "level": "Error",
+          "text": "Only VTT understands position and alignment there. On an SRT line the parser sees an unexplainable tail on the timestamp and cannot read the block, so that cue loses both its place and its duration. Delete the tail, or make the file a real VTT."
+        },
+        "Counter": {
+          "label": "SRT counters missing or skipping",
+          "level": "Warning",
+          "text": "Players that render line by line do not care about counters, and every cue shows up. Tools that pair cues by counter will merge two adjacent ones into one. Either number every cue or remove them all - half and half is the version that breaks."
+        }
+      },
+      "s5TipTitle": "Why the same fault gets two different levels",
+      "s5TipText": "Because what is lost is not tidiness. VTT is implemented by browsers against a specification, so a wrong timestamp costs the whole cue. SRT is parsed however each program likes, so one fault has ten possible readings. The VTT case is an error; the SRT case is only a warning - it plays today, but you cannot say which way it will play.",
+      "s6Title": "Which one to deliver",
+      "s6Lead": "Not which format is newer. What the person receiving the file is going to do with it.",
+      "s6WebLabel": "For the web and for players",
+      "s6WebText": "The track element on a page takes VTT; browsers accept nothing else. Before uploading to a platform, read its note: SRT supported is the most common answer, both accepted is frequent, and formats proprietary to that platform exist too - those need their own template.",
+      "s6EditLabel": "For whoever edits",
+      "s6EditText": "Give SRT. The reason is plain: more editors read SRT than anything else, and because SRT cannot carry position, they receive a clean timeline nobody has already nudged to the top of the frame. No styles to clear first.",
+      "s6StyleLabel": "When styles are required",
+      "s6StyleText": "If the brief says this line must be bold yellow, or the words have to arrive on the beat, neither SRT nor VTT holds that. Two options: hand the SRT to post to apply ASS or their project styles, or burn the text into the picture. Burning is permanent, so first check whether they wanted a master or a finished file.",
+      "s6Note": "Unsure? Send SRT and attach a VTT. Both are plain text, the extra file costs nothing, and it saves one round trip.",
+      "s7Title": "Run one command after fixing",
+      "s7Lead": "Format faults all live in the structural layer, so one command clears them - no need to open a player and squint.",
+      "s7Note": "Check both files, one SRT and one VTT, and look at what the report says about timestamps. The same fault can land at different levels in the two files. That is correct, not the command being flaky.",
+      "faq": {
+        "choose": {
+          "q": "Making subtitles for the first time - which one do I pick?",
+          "a": "SRT, unless you already know the other side wants VTT. The most editors read it, and the format is only three things: counter, timing line, text, so there is less to get wrong. Move to VTT when you need it on a web page or need to control position."
+        },
+        "convert": {
+          "q": "What is lost converting VTT to SRT?",
+          "a": "The position and alignment settings after the timing line, and inline markup such as italic - an SRT export does not write them. Text, timing and line breaks stay put. Converting the other way only adds a WEBVTT header, so there is nothing to lose."
+        },
+        "cn": {
+          "q": "My Chinese SRT opens as garbage - is that a format problem?",
+          "a": "Most likely encoding, not format. SRT never specified a character encoding, so older Windows subtitle tools wrote local ANSI while others wrote UTF-8, and the two do not line up. This app reads and writes UTF-8. Resave an old GBK file as UTF-8 in a text editor before importing it."
+        },
+        "ass": {
+          "q": "Can I carry styles across in ASS?",
+          "a": "This app neither generates nor parses ASS, so an ASS file cannot be imported. Keep the style layer in post: produce SRT here, and let the other side apply ASS or build the styles inside their project. Burn the text in only if styles matter and nobody is doing post."
+        }
+      }
+    }
+  },
+  "meta": {
+    "formats": {
+      "title": "SRT vs VTT vs ASS: what a subtitle file can actually hold",
+      "description": "The same line of dialogue written three ways: headers, millisecond separators, position and style support, what falls off in conversion, and which file to deliver.",
+      "keywords": "SRT vs VTT, WebVTT timestamp, ASS subtitle format, subtitle conversion, SRT encoding, subtitle validation"
+    }
+  }
+}

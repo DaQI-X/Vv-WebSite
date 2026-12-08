@@ -2,15 +2,13 @@
   <div class="min-h-screen bg-gray-50 dark:bg-gray-950">
     <div class="pt-24 pb-16">
       <div class="max-w-3xl mx-auto px-6">
-        <NuxtLink
-          :to="localePath('/guides')"
-          class="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors mb-6"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-          </svg>
-          {{ t('guides.back') }}
-        </NuxtLink>
+        <BreadcrumbNav
+          :items="[
+            { label: t('crumb.home'), to: localePath('/') },
+            { label: t('nav.guides'), to: localePath('/guides') },
+            { label: t(titleKey) },
+          ]"
+        />
 
         <div class="mb-10">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-medium border border-brand-100 dark:border-brand-900 mb-4">
@@ -26,7 +24,7 @@
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
-              {{ t('guides.updated', { date: GUIDE_UPDATED }) }}
+              {{ t('guides.updated', { date: currentGuide.updated }) }}
             </span>
             <span class="inline-flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,7 +46,7 @@
               v-for="g in relatedGuides"
               :key="g.slug"
               :to="localePath(`/guides/${g.slug}`)"
-              class="group min-w-0 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-brand-300 dark:hover:border-brand-700 hover:shadow-lg hover:shadow-brand-600/5 transition-all duration-200"
+              class="group min-w-0 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-brand-300 dark:hover:border-brand-700 hover:shadow-lg hover:shadow-brand-600/5 transition-[border-color,box-shadow] duration-200"
             >
               <div class="font-semibold text-gray-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors mb-1.5">{{ t(`guides.${g.key}.title`) }}</div>
               <div class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-2">{{ t(`guides.${g.key}.lead`) }}</div>
@@ -62,7 +60,7 @@
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               :href="downloadUrl"
-              class="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold text-brand-700 bg-white hover:bg-gray-50 rounded-xl transition-all duration-200 shadow-lg hover:-translate-y-0.5"
+              class="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold text-brand-700 bg-white hover:bg-gray-50 rounded-xl transition-[background-color,transform] duration-200 shadow-lg hover:-translate-y-0.5"
             >{{ t('guides.ctaDownload') }}</a>
             <NuxtLink
               :to="localePath('/docs')"
@@ -93,6 +91,9 @@ const config = useRuntimeConfig()
 const site = String(config.public.siteUrl).replace(/\/+$/, '')
 
 const relatedGuides = computed(() => GUIDES.filter((g) => (props.related as string[]).includes(g.slug)))
+// 日期按篇取：共用一个全局常量会让新文章的结构化数据声称自己比实际更早发布
+const currentGuide = GUIDES.find((g) => route.path.replace(/\/+$/, '').endsWith(`/guides/${g.slug}`))
+if (!currentGuide) throw new Error(`GuideShell: 路由 ${route.path} 在 GUIDES 里没有对应条目`)
 const downloadUrl = computed(() => `${localePath('/').replace(/\/+$/, '')}/#download`)
 
 useHead({
@@ -105,8 +106,8 @@ useHead({
           '@type': 'Article',
           headline: t(props.titleKey),
           description: t(props.leadKey),
-          datePublished: GUIDE_UPDATED,
-          dateModified: GUIDE_UPDATED,
+          datePublished: currentGuide.updated,
+          dateModified: currentGuide.updated,
           inLanguage: locale.value === 'en' ? 'en-US' : 'zh-CN',
           author: { '@type': 'Organization', name: 'Vv Transcribe', url: site },
           publisher: { '@type': 'Organization', name: 'Vv Transcribe', url: site },

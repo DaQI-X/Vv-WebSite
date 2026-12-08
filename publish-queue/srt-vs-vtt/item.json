@@ -1,0 +1,10 @@
+{
+  "publishOn": "2026-12-15",
+  "slug": "srt-vs-vtt",
+  "key": "formats",
+  "metaKey": "formats",
+  "minutes": 8,
+  "icon": "🧾",
+  "category": "subtitle",
+  "related": ["srt-editing", "video-to-subtitles"]
+}

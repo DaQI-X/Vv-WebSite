@@ -1,0 +1,95 @@
+{
+  "guides": {
+    "termlist": {
+      "title": "Building a term list: let a proper noun be wrong exactly once",
+      "lead": "The app has no editable term list, and the built-in correction table does not know your industry's words. This guide covers what an external list should hold, the three steps where it is used, and the two traps global replace sets.",
+      "fit": "For anyone publishing repeatedly in one field, where one wrong name sticks with readers",
+      "s1Title": "First, see what you already have",
+      "s1Lead": "Before building a list, work out what the two built-in word sources each cover. Do not take over their job, and do not expect them to take yours.",
+      "s1BuiltLabel": "Built-in correction table: general homophones",
+      "s1BuiltText": "Forty-odd hard-coded homophone pairs plus ten usage distinctions, covering mistakes like writing the wrong character in an everyday word. They are constants: the interface cannot edit them and the command line has no option to pass a word list. Your industry's words are not in there and will not arrive on their own.",
+      "s1DictLabel": "Built-in dictionary: definitions, not corrections",
+      "s1DictText": "A couple of hundred thousand entries and thirty thousand idioms from an open-source Chinese dictionary. It supplies one definition line inside proofread bubbles, and AI proofread takes at most twenty entries into its prompt as reference. It answers what a word means, not which word belongs here, and it takes part in no replacement.",
+      "s1GapLabel": "The gap is what your list fills",
+      "s1GapText": "Correct spellings of people, organisations, products and domain terms, plus the wrong forms each one actually takes. Only you have these, and they only matter for your own output. A plain text file is enough; no tool support is required.",
+      "s2Title": "What goes in: four columns",
+      "s2Lead": "Too many columns and nobody fills them; too few and they stop being useful. Four is the tested floor.",
+      "tbl": {
+        "thCol": "Column",
+        "thWhat": "What it holds",
+        "thWhy": "Why it earns its place",
+        "row": {
+          "term": {
+            "label": "Correct form",
+            "what": "The one spelling publication accepts, case and width fixed",
+            "why": "The replacement target, and the baseline for the pre-publication check"
+          },
+          "wrong": {
+            "label": "Wrong forms seen",
+            "what": "Misspellings that actually appeared in transcripts and typing, homophones first",
+            "why": "The search value for global replace; imagined mistakes need no row"
+          },
+          "source": {
+            "label": "Source",
+            "what": "Official site, a document, or the person themselves confirming it",
+            "why": "When someone questions the spelling in six months, nobody re-researches it"
+          },
+          "scope": {
+            "label": "Scope",
+            "what": "Valid forever, or only for one episode or one series",
+            "why": "At a topic or season change you know which rows retire"
+          }
+        }
+      },
+      "s2Note": "Only record wrong forms that actually appeared. Pre-filling imagined ones makes replace match nothing, and makes the list look fuller than it is, so real mistakes slip through later.",
+      "s3Title": "The three steps where it is used",
+      "s3Lead": "One file, three appearances in the clean-up flow, each with a different job.",
+      "s3ReplaceLabel": "Step one: global replace after transcription",
+      "s3ReplaceText": "Export TXT or SRT and run search-and-replace in a text editor: search the wrong-form column, replace with the correct form. A word appearing twenty times costs one replace; editing segment by segment in the app costs twenty clicks and still misses some.",
+      "s3DiffLabel": "Step two: replace before uploading a reference",
+      "s3DiffText": "If a reference document is going in for the character-level diff, replace first, upload second. Otherwise half the diff panel is names and organisations disagreeing, and the real content differences are buried under them.",
+      "s3CheckLabel": "Step three: the pre-publication checklist",
+      "s3CheckText": "Search the final text for each correct form. Zero hits means the term did not come up this episode; a hit gets one look at its context, to confirm it is not another word sharing the same characters.",
+      "s4Title": "Two traps in replacing",
+      "s4Lead": "Global replace is fast, and fast enough that regret arrives too late. Both of these were learned the expensive way.",
+      "s4WidthLabel": "Width and case are not normalised",
+      "s4WidthText": "Replace and the reference diff both match characters exactly: no full-width conversion, no case folding. Half-width brackets in the list against full-width in the file means zero matches. Spot-check two hits to confirm it is matching before pressing replace all.",
+      "s4OrderLabel": "Long forms before short ones",
+      "s4OrderText": "When the list holds a long term and its own short prefix, replace the long one first. Once the short form lands inside the long term's position, the long row can never match again, and the leftover mistake stays in the text quietly.",
+      "s4Note": "After replacing, search the wrong-form column once more; it should be zero hits. Whatever remains is a variant: an extra space, different brackets, traditional characters. Add them to the wrong-form column and next episode they are covered.",
+      "s5Title": "Maintenance: one master list plus per-episode additions",
+      "s5Lead": "An unmaintained list is the same as no list. Two files are enough structure; do not build a database.",
+      "s5MasterLabel": "The master list",
+      "s5MasterText": "Organisations, recurring people, long-lived terms, scope column reading forever. One edit applies to the whole series; this is the file replace and the checklist read from.",
+      "s5PerLabel": "Per-episode additions",
+      "s5PerText": "New guests and new terms get their own file for that episode, merged into the master after publication or kept as that episode's archive. Archived subtitles stay as they went out; history is not rewritten - the old file records what was published that day.",
+      "s5OwnerLabel": "The source column names who confirmed it",
+      "s5OwnerText": "When someone new takes over, knowing who confirmed a spelling is worth more than the spelling itself. They can ask the same person instead of guessing why the previous editor wrote it that way.",
+      "faq": {
+        "ai": {
+          "q": "Does AI proofread read my term list?",
+          "a": "No. The AI prompt receives definitions from the built-in dictionary, with candidates enumerated as runs of two to four Chinese characters, at most twenty. Your list is not among them. To put a correct spelling in front of the model, use a reference document, or replace against the list afterwards."
+        },
+        "dict": {
+          "q": "Will a dictionary update bring in my industry's words?",
+          "a": "No. The update check in settings replaces the whole dataset with a newer upstream release, verifying checksums and byte counts per file before writing. Words the upstream never had are still absent after any number of updates. Industry words live only in your list, which is exactly why the list exists."
+        },
+        "cli": {
+          "q": "Can batch transcription on the command line take a term list?",
+          "a": "No. The transcribe command's options are output path, format, language and profile - nothing word-list shaped. After a batch run the flow is the same as in the interface: export, then replace in a text editor, where the list does its work."
+        },
+        "share": {
+          "q": "What format should the list be in to share with colleagues?",
+          "a": "Plain text, one entry per line, tab or comma separated. Every editor opens it and any spreadsheet sorts and deduplicates it. Avoid formatted documents: copy and paste carries invisible characters in, and then replace silently matches nothing with no clue why."
+        }
+      }
+    }
+  },
+  "meta": {
+    "termlist": {
+      "title": "Building a subtitle term list: proper nouns wrong exactly once",
+      "description": "The app has no editable term list and the built-in tables do not know domain words. Four columns for an external list, the three flow steps where it is used, and the width and ordering traps in global replace.",
+      "keywords": "term list, proper noun spelling, subtitle global replace, homophone correction table, dictionary update, maintaining a name list"
+    }
+  }
+}

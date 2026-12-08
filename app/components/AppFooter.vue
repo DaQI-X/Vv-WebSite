@@ -14,7 +14,9 @@
           <NuxtLink :to="localePath('/docs')" class="hover:text-white transition-colors">{{ t('footer.docs') }}</NuxtLink>
           <NuxtLink :to="localePath('/guides')" class="hover:text-white transition-colors">{{ t('footer.guides') }}</NuxtLink>
           <NuxtLink :to="localePath('/try')" class="hover:text-white transition-colors">{{ t('footer.try') }}</NuxtLink>
+          <NuxtLink :to="localePath('/about')" class="hover:text-white transition-colors">{{ t('footer.about') }}</NuxtLink>
           <NuxtLink :to="localePath('/privacy')" class="hover:text-white transition-colors">{{ t('nav.privacy') }}</NuxtLink>
+          <NuxtLink :to="localePath('/terms')" class="hover:text-white transition-colors">{{ t('footer.terms') }}</NuxtLink>
           <a :href="homeHash('download')" class="hover:text-white transition-colors">{{ t('footer.download') }}</a>
           <a :href="`mailto:${config.public.contactEmail}`" class="hover:text-white transition-colors">{{ t('footer.contact') }}</a>
           <!-- 撤回同意的入口。没配广告时整颗不出现：没有可决定之事的开关不进界面 -->

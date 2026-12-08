@@ -1,0 +1,133 @@
+name: Publish queued guides
+
+# 指南发布：周二/周五 10:00（Asia/Shanghai）自动把 publish-queue/ 里到期的稿件落进源码、
+# 构建、校验、部署到 Cloudflare Pages，再把结果提交回 main。作者电脑关着也照发。
+#
+# 为什么这个 job 要自己部署、而不是推完交给 deploy.yml：GITHUB_TOKEN 推上去的提交不会触发
+# 新的 workflow 运行，所以必须在这里走完 generate + wrangler 上传（与 deploy.yml 同一条命令、
+# 同一个并发组 deploy-pages，两边不会同时往 Pages 传）。
+#
+# 顺序是「先部署、后提交」：部署失败时队列条目还在，下次重跑会重新应用（脚本幂等）；
+# 提交失败时线上已经有内容，队列条目也还在，同样由下次重跑补上。
+on:
+  schedule:
+    # GitHub 的 cron 只有 UTC：02:00 UTC = 10:00 Asia/Shanghai，周二与周五
+    - cron: '0 2 * * 2,5'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '把「今天」当成这个日期（YYYY-MM-DD），用于补跑'
+        required: false
+        type: string
+      force:
+        description: '队列里没有到期条目时也重新构建并部署'
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Apply queue, verify, publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Apply due queue items
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          if [ -n "$INPUT_DATE" ]; then
+            if ! printf '%s' "$INPUT_DATE" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'; then
+              echo "::error::date 必须是 YYYY-MM-DD，收到：$INPUT_DATE"
+              exit 1
+            fi
+            node scripts/publish-next.mjs --apply --date "$INPUT_DATE"
+          else
+            node scripts/publish-next.mjs --apply
+          fi
+
+      - name: Decide whether to build
+        id: plan
+        env:
+          INPUT_FORCE: ${{ inputs.force }}
+        run: |
+          changed=$(git status --porcelain)
+          echo "应用队列后的改动："
+          printf '%s\n' "$changed"
+          # 只允许队列与站点源码变动。构建产物、模型缓存都在 .gitignore 里，
+          # 出现别的路径说明有东西没被忽略，不能让它混进提交
+          unexpected=$(printf '%s\n' "$changed" | awk 'NF {print $2}' | grep -Ev '^(publish-queue/|app/|nuxt\.config\.ts$)' || true)
+          if [ -n "$unexpected" ]; then
+            echo "::error::出现预期之外的改动：$unexpected"
+            exit 1
+          fi
+          go=false
+          if [ -n "$changed" ] || [ "$INPUT_FORCE" = "true" ]; then go=true; fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "是否继续构建部署：$go"
+
+      - name: Fetch /try model assets
+        if: steps.plan.outputs.go == 'true'
+        run: pnpm run try:models
+
+      - name: Generate static site
+        if: steps.plan.outputs.go == 'true'
+        run: pnpm run generate
+
+      # 校验不过就不部署：宁可这天不发，也不能把缺键、空白页或假日期放上线
+      - name: Verify build output
+        if: steps.plan.outputs.go == 'true'
+        run: node scripts/verify-site.mjs
+
+      - name: Deploy to Cloudflare Pages (production)
+        if: steps.plan.outputs.go == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          pnpm exec wrangler pages deploy .output/public \
+            --project-name=vv-transcribe \
+            --branch=main \
+            --commit-dirty=true
+
+      - name: Commit applied articles
+        if: steps.plan.outputs.go == 'true'
+        run: |
+          # 队列可能被清空到目录都不存在：逐个路径加，缺的那个跳过，别让 pathspec 报错把提交卡掉
+          for p in publish-queue app nuxt.config.ts; do
+            git add -A -- "$p" 2>/dev/null || echo "跳过不存在的路径：$p"
+          done
+          if git diff --cached --quiet; then
+            echo "没有待提交的改动（force 重部署），结束"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "content(guides): 发布到期指南 ($(date -u +%F))"
+          git push origin HEAD:main

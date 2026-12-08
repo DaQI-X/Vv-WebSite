@@ -2,10 +2,10 @@
   "meta": {
     "home": {
       "title": "Vv Transcribe - Free local subtitle transcription & proofreading",
-      "description": "Vv Transcribe is an AI subtitle transcription and proofreading tool for media professionals. It diffs captions against your broadcast script so TV and radio teams can catch errors before air.",
+      "description": "Vv Transcribe is a subtitle transcription and proofreading app that installs on your own machine. Whisper runs locally, media is never uploaded, and captions are diffed word by word against the broadcast script so errors get dealt with before air.",
       "keywords": "subtitle transcription,speech recognition,AI proofreading,broadcast captions,broadcasting,Whisper,local transcription",
-      "ogDescription": "AI-driven subtitle transcription and proofreading. Diff captions against the script, catch errors before air. Runs locally, free forever.",
-      "twitterDescription": "AI-driven subtitle transcription and proofreading. Diff captions against the script, catch errors before air."
+      "ogDescription": "Subtitle transcription and line-by-line proofreading, done on your own machine. Diff captions against the script, catch errors before air. Runs locally, free forever.",
+      "twitterDescription": "Subtitle transcription and line-by-line proofreading, done on your own machine. Diff captions against the script, catch errors before air."
     },
     "docs": {
       "title": "Documentation - Vv Transcribe",
@@ -35,6 +35,14 @@
       "title": "Privacy Policy - Vv Transcribe",
       "description": "Vv Transcribe privacy policy: in local mode all transcription and comparison runs on your machine and no file is uploaded. Data leaves your device only after you configure a third-party API yourself."
     },
+    "about": {
+      "title": "About Vv Transcribe - Vv Transcribe",
+      "description": "Vv Transcribe is a desktop transcription app that runs on your own machine: 31 media extensions, 12 languages, 6 export formats, local transcription by default, MIT licensed."
+    },
+    "terms": {
+      "title": "Terms of Use - Vv Transcribe",
+      "description": "Terms for vvscribe.com and the Vv Transcribe app: provided as is, your material is your responsibility, third-party components carry their own licenses, installers are unsigned."
+    },
     "try": {
       "title": "Try online: audio to text in your browser - Vv Transcribe",
       "description": "No-install online trial: audio is transcribed locally inside your browser and never uploaded. Chinese and English, clips up to 3 minutes, editable with SRT / TXT export; use the desktop app for proofreading and more formats.",
@@ -42,7 +50,6 @@
     }
   },
   "common": {
-    "backHome": "Back to home",
     "recommended": "Recommended",
     "partial": "Partial",
     "copy": "Copy",
@@ -52,6 +59,10 @@
     "toTop": "Back to top",
     "toggleDark": "Toggle dark mode",
     "switchLang": "Change language"
+  },
+  "crumb": {
+    "home": "Home",
+    "try": "Try online"
   },
   "nav": {
     "features": "Features",
@@ -74,7 +85,9 @@
     "cookieSettings": "Cookie settings",
     "copyright": "© {year} Vv Transcribe. All rights reserved.",
     "version": "Current version v{version}",
-    "changelog": "Changelog"
+    "changelog": "Changelog",
+    "about": "About",
+    "terms": "Terms"
   },
   "consent": {
     "title": "About the ads on this page",
@@ -104,8 +117,8 @@
     "line3": "a senior expert in the field."
   },
   "features": {
-    "title": "Core capabilities",
-    "desc": "Built for the way media teams actually work, feature by feature",
+    "title": "What you get once it is installed",
+    "desc": "Nine things. Transcription, diffing and proofreading all run on this machine; the network comes into it only for AI proofreading, cloud voice-over and video download.",
     "advanced": {
       "title": "Going further: use it as a transcription service on your machine",
       "desc": "The macOS package also ships a command-line tool, \"vv\", and it can be plugged into an MCP-capable AI client: hand it an audio file and the app already running on this machine transcribes it and returns subtitles, without clicking through the interface. It is off until you turn it on yourself under Settings - About & updates. Even when it is on, it only listens on a randomly assigned port bound to 127.0.0.1, so nothing else on your network can reach it, and when it is off that port does not exist at all. Your API keys stay inside the app and never pass through this door.",
@@ -114,7 +127,7 @@
     "items": {
       "transcribe": {
         "title": "AI transcription",
-        "desc": "Whisper runs on your own machine: the text appears line by line, with no upload and no waiting. 12 languages, and the fast/precise tier is your call."
+        "desc": "Whisper writes the text line by line on your own machine, with no upload and no waiting. 12 languages, and the tier is your call: fast (base) or precise (small)."
       },
       "playback": {
         "title": "Line-by-line playback",
@@ -126,19 +139,19 @@
       },
       "reference": {
         "title": "Reference script diff",
-        "desc": "Upload the broadcast or reference script and it is diffed word by word against the transcript, so every difference stands out."
+        "desc": "Drop in the broadcast or reference script and it is diffed word by word against the transcript, each difference marked on its own line."
       },
       "correction": {
-        "title": "Two ways to proofread",
-        "desc": "Local proofreading runs on the built-in misheard-word list and Chinese dictionary: no setup, no network. AI proofreading explains each difference in context. Both only propose fixes - you accept them one by one."
+        "title": "Local proofreading and AI proofreading",
+        "desc": "Local proofreading checks the built-in misheard-word list and the Chinese dictionary: no setup, no network. AI proofreading explains each difference in context. Both only propose - you accept the fixes one by one."
       },
       "voice": {
         "title": "Subtitle voice-over",
         "desc": "Turn finished subtitles into a voice track you can actually use: synthesized segment by segment, laid onto the subtitle timeline as a single MP3. The voice-over step itself leaves your subtitles and their timing untouched."
       },
       "privacy": {
-        "title": "Local by default",
-        "desc": "In local mode transcription and comparison stay on your machine. Files never go to the cloud, so your material stays confidential."
+        "title": "Your media stays on the machine",
+        "desc": "In local mode transcription, diffing and proofreading all happen on this computer and the audio is never uploaded. Content only leaves the machine for AI proofreading or cloud voice-over."
       },
       "download": {
         "title": "Video download",
@@ -146,73 +159,73 @@
       },
       "export": {
         "title": "Multi-format export",
-        "desc": "Export to SRT, VTT, TSV, TXT, JSON or Markdown - six formats that drop straight into your post-production pipeline."
+        "desc": "Export to SRT, VTT, TSV, TXT, JSON or Markdown. The first two go onto a caption track; the rest are for scripts and pipelines."
       }
     }
   },
   "flow": {
-    "title": "Three steps, that is all",
-    "desc": "From raw audio-video to clean subtitles in minutes",
+    "title": "Three steps from file to subtitle",
+    "desc": "Measured on this machine: one minute of audio takes about 5-9 seconds on the fast tier. The time you save goes into proofreading.",
     "steps": {
       "import": {
         "title": "Import media",
-        "desc": "Drag in a local audio or video file, pick one from disk, or paste a URL to download it first. Mainstream formats such as mp4, mp3 and wav are supported."
+        "desc": "Drag it in, pick it from disk, or paste a public video link and download it first. 14 audio and 17 video extensions, mp4, mov, mp3 and wav among them."
       },
       "run": {
         "title": "Let AI transcribe",
-        "desc": "The local Whisper engine transcribes at full speed with live progress. When it finishes you can upload a reference script to compare against."
+        "desc": "The local engine works line by line with a live percentage and can be stopped at any point. When it finishes you can drop in the broadcast script to diff against."
       },
       "review": {
         "title": "Compare and proofread",
-        "desc": "Subtitles are diffed against the reference automatically. Click Proofread, pick local or AI, review each suggestion, then export."
+        "desc": "Subtitles are diffed against the reference automatically. Click Proofread, pick local or AI, accept what you agree with line by line, then export."
       }
     }
   },
   "scenes": {
     "title": "Where it fits",
-    "desc": "Whatever your stage of production, Vv Transcribe has a place there",
+    "desc": "Four kinds of work. Different clip lengths, same last step: get the subtitles fit to air.",
     "items": {
       "broadcast": {
         "title": "Broadcast television",
-        "desc": "Proofread subtitles against the approved script word by word, and catch differences before air instead of on screen.",
+        "desc": "Subtitles get checked word by word against the approved script before anything goes to air.",
         "points": {
-          "a": "Automatic comparison against the approved script",
-          "b": "AI flags every difference with a proposed fix",
-          "c": "Segment-level timeline editing"
+          "a": "Word-by-word comparison with the approved script",
+          "b": "Differences listed one by one - a person decides",
+          "c": "Start and end times editable per segment"
         }
       },
       "news": {
         "title": "News gathering and editing",
-        "desc": "Turn interview material into text in minutes and speed up the whole news production flow.",
+        "desc": "Interview material comes back as a text draft, and the reporter picks soundbites out of it.",
         "points": {
-          "a": "One click from interview audio or video to text",
-          "b": "An editable draft produced automatically",
-          "c": "Export in the formats your editing system expects"
+          "a": "Interview audio or video goes straight to text, no upload queue",
+          "b": "The draft is plain text, editable on the spot",
+          "c": "Export txt or markdown for the script system"
         }
       },
       "podcast": {
         "title": "Podcasts and creators",
-        "desc": "Generate subtitles from your episodes quickly, whether you publish a transcript or a caption track.",
+        "desc": "A forty-minute episode becomes subtitles, a voice track, or a written version to publish.",
         "points": {
-          "a": "Efficient transcription of long recordings",
-          "b": "Ready-to-use SRT subtitle files",
-          "c": "Local processing keeps unreleased material private"
+          "a": "Long recordings go in whole and can be stopped halfway",
+          "b": "srt and vtt upload as they are",
+          "c": "Unreleased episodes never leave the machine"
         }
       },
       "enterprise": {
         "title": "Enterprise and meetings",
-        "desc": "Convert meeting recordings into a written record you can archive, search and share.",
+        "desc": "Meeting recordings become a timestamped written record you can search and quote from.",
         "points": {
-          "a": "Fast transcription of meeting recordings",
-          "b": "Clear timestamps for every line",
-          "c": "A text record that is easy to file and search"
+          "a": "Recordings turn to text with start and end times",
+          "b": "Click a line to jump back to that sentence",
+          "c": "Export json into the knowledge base"
         }
       }
     }
   },
   "compare": {
     "title": "Why Vv Transcribe",
-    "desc": "Set against the usual options, the difference is obvious",
+    "desc": "Set against online transcription tools and manual proofreading, row by row.",
     "thFeature": "Capability",
     "thOnline": "Online transcription",
     "thManual": "Manual proofreading",
@@ -232,6 +245,44 @@
     "costOnline": "Online transcription tools",
     "costManualVal": "Hourly rates",
     "costManual": "Manual proofreading services"
+  },
+  "faq": {
+    "title": "Common questions",
+    "desc": "Price, offline use, formats and accuracy - the answers below come from the app's own code, not from marketing copy.",
+    "items": {
+      "pricing": {
+        "q": "What does it cost?",
+        "a": "MIT licensed and free. Local transcription has no per-minute charge and no clip quota. You only pay when you switch to a cloud engine or voice-over, and that bill comes from your own provider."
+      },
+      "offline": {
+        "q": "Does it work without internet?",
+        "a": "Yes. The default engine is faster-whisper on your own machine; once the model has been downloaded, transcribing, proofreading and exporting can all run offline."
+      },
+      "privacy": {
+        "q": "Can you see my transcripts?",
+        "a": "No. There is no analytics or telemetry SDK in the app, and logs are written to your machine only. The privacy policy lists what does leave it."
+      },
+      "formats": {
+        "q": "Which files are supported?",
+        "a": "31 extensions - 14 audio, 17 video - including MXF, TS and M4V from cameras and broadcast chains. ffprobe decides whether a given file actually decodes, and tells you if it does not."
+      },
+      "accuracy": {
+        "q": "How accurate is it?",
+        "a": "No single number: on quiet single-speaker Mandarin, the base tier is enough to follow the meaning. Accents, noise, names and terminology all need a human pass. Use the small tier, or your own cloud model, when you need more."
+      },
+      "language": {
+        "q": "What about mixed Chinese and English?",
+        "a": "Pick one of the 12 languages explicitly - the app deliberately has no auto-detect, because it picks wrong on accented or mixed speech and a wrong pick returns a translation instead of a transcript. For mixed material, choose Chinese and fix the English words while proofreading."
+      },
+      "export": {
+        "q": "What can I export?",
+        "a": "Six formats: srt, vtt, tsv, txt, json, md. Before export, vv check flags hard problems against rules like characters per line, on-screen duration, reading speed and frame grid, and each threshold cites the spec it came from."
+      },
+      "download": {
+        "q": "Where do I download it?",
+        "a": "GitHub Releases, with Windows and two macOS builds (Apple silicon, Intel). Behind a slow network, the hf-mirror link serves the same files."
+      }
+    }
   },
   "cta": {
     "badge": "Free forever · Runs locally · v{version}",
@@ -254,7 +305,7 @@
   },
   "docs": {
     "title": "Vv Transcribe documentation",
-    "subtitle": "From install to mastery - every part of Vv Transcribe explained",
+    "subtitle": "From install to delivery - each page written against the screens you actually see.",
     "nav": {
       "overview": "Overview",
       "install": "Install and launch",
@@ -269,7 +320,7 @@
       "faq": "FAQ"
     },
     "overview": {
-      "intro": "Vv Transcribe is an AI subtitle transcription and proofreading tool for media professionals. It runs the local Whisper speech recognition engine to transcribe audio and video quickly, then adds reference script comparison plus both local and AI proofreading, so broadcast teams can proofread captions precisely and catch mistakes before air.",
+      "intro": "Vv Transcribe is a subtitle transcription and proofreading app that installs on your own machine. Transcription runs on local Whisper and writes text line by line; the result is then diffed word by word against a reference script, and local proofreading or AI proofreading proposes fixes - so broadcast and radio teams can deal with wrong words and drifting timings before air.",
       "card1Title": "Runs locally",
       "card1Desc": "Files never go to the cloud",
       "card2Title": "Free local transcription",
@@ -609,7 +660,6 @@
     "badge": "Practical guide",
     "updated": "Updated {date}",
     "minutes": "{n} min read",
-    "back": "All guides",
     "relatedTitle": "Related guides",
     "faqTitle": "Frequently asked questions",
     "ctaTitle": "Run this workflow on your own footage",
@@ -624,9 +674,29 @@
       "noteLink": "Go to the documentation",
       "readMore": "Read the guide"
     },
+    "cats": {
+      "count": "{n} guide | {n} guides",
+      "start": {
+        "title": "Start here",
+        "desc": "The file is local, or it is a link: get a first pass of text out of it."
+      },
+      "subtitle": {
+        "title": "Getting subtitles right",
+        "desc": "Words are on the timeline: fix timing, break lines, pick an export format."
+      },
+      "workflow": {
+        "title": "Working with other people",
+        "desc": "Term lists, interview clean-up, and handing files to whoever does the edit."
+      },
+      "check": {
+        "title": "Before you deliver",
+        "desc": "One pass over everything before it leaves: batch checks, naming, archiving."
+      }
+    },
     "video": {
       "title": "Video to subtitles: the complete workflow for local files and online links",
       "lead": "No uploads, no per-minute billing. This guide walks through the three paths for turning video into SRT subtitles with Vv Transcribe - local files, online links, and batch command line - plus the proofreading pass you should run before export.",
+      "fit": "Good for: one recording on hand - lecture, interview or course video - and you need a subtitle track you can ship.",
       "s1Title": "Three paths - pick by where your footage lives",
       "s1Lead": "All three paths use the same local Whisper engine and produce timecoded subtitles. The only difference is how the footage gets in.",
       "path1Title": "Local file",
@@ -687,6 +757,7 @@
     "srt": {
       "title": "SRT proofreading and timeline editing: a practical guide",
       "lead": "Wrong words, drifting timing, bad segmentation - each of the three classic subtitle problems has its own fix: reference-script diffing, whole-track shift and per-segment start/end, split/merge/delete. Everything is a suggestion; you decide what changes.",
+      "fit": "Good for: subtitles exist, but wrong words, drifting timing and bad line splits still need manual fixing.",
       "s1Title": "Understand SRT in 60 seconds",
       "s1Lead": "SRT is plain text: an index number, a line of start/end timecodes, one or more lines of subtitle text, and a blank line between segments. Timecodes are millisecond-precise and use a comma - the easiest difference to trip over versus VTT (which uses a dot).",
       "sample1": "Good evening, and welcome to tonight's program.",
@@ -749,6 +820,7 @@
     "podcast": {
       "title": "Podcast transcription: turn an episode into a searchable, reusable transcript",
       "lead": "A 60-minute podcast transcribes locally in minutes and costs nothing. This guide covers turning audio into a timestamped transcript, then into show notes, articles and a searchable archive.",
+      "fit": "Good for: an episode is finished and you want show notes, articles and a searchable archive out of the audio.",
       "s1Title": "Why transcribe a podcast at all",
       "value1Title": "Searchable",
       "value1Desc": "You cannot search audio; you can search text. A timestamped transcript lets you jump from a keyword back to the exact minute and sentence.",
@@ -836,11 +908,61 @@
     "site4": "One limitation we should state plainly: that banner is something this site implements itself. It only decides whether the ad script is loaded; it is **not a Google-certified consent management platform (CMP) and produces no IAB TCF consent string**. So in the European Economic Area and the United Kingdom, even when a visitor accepts, Google only serves non-personalised ads, which pay less than personalised ones. That is not a breach of policy, but without a certified CMP that revenue is simply out of reach; running personalised ads would mean integrating a certified CMP first, which is a later commercial decision - if we take it, we will correct this section before anything changes",
     "site5": "Hosting and transport: the site is hosted on Cloudflare Pages, and the domain and DNS are with Cloudflare too. As the host, Cloudflare processes a visitor's IP address as far as providing the service requires (routing, abuse prevention, rate limiting and its own access logs). Apart from the items above, this site sends no visitor information to any service of ours - we have no such service",
     "site6": "Choosing the download origin: the installer links on the homepage ask Cloudflare for one same-origin field, \"/cdn-cgi/trace\", whose whole response is a few hundred bytes and one of them is the country code of the IP your request egressed from - with a proxy in use, that is the proxy's country. The page uses it to pick between a mirror and GitHub, whichever one is reachable from there. The lookup happens in your own browser: we neither receive nor keep that value and set no cookie for it. The only party that sees it is Cloudflare, in the access logs it already keeps as your host",
+    "googleLead": "Third-party vendors, including Google, use cookies to serve ads based on a visitor's earlier visits to this website and to other websites.",
+    "googleOptOutLead": "You can turn off personalised ads at any time in ",
+    "googleOptOutLink": "Google Ads Settings",
+    "googleOptOutTail": "; you will still see ads afterwards, they just stop being tailored to your interests.",
+    "googleDataLead": "How Google uses the data it collects from this site is described in ",
+    "googleDataLink": "Google's partner sites policy",
+    "googleDataTail": ".",
     "contactTitle": "Contact us",
     "contactLead": "If you have any question about this policy, open an issue on ",
     "contactIssues": "GitHub Issues",
     "contactMid": " or write to ",
     "contactTail": "."
+  },
+  "about": {
+    "title": "About Vv Transcribe",
+    "updated": "Last updated: 2026-12-08",
+    "whatTitle": "What it is",
+    "whatText": "Vv Transcribe is a desktop app that runs on your own machine: import a file, transcribe it locally, proofread it segment by segment, export subtitles or a transcript. It is built on Electron and runs on macOS (Apple silicon and Intel) and Windows.",
+    "numbersTitle": "A few numbers",
+    "number1": "**31** audio and video extensions can be picked (14 audio, 17 video); whether a track can actually be decoded is decided by ffprobe.",
+    "number2": "**12** transcription languages: Chinese, English, Japanese, Korean, Thai, Vietnamese, Indonesian, French, German, Spanish, Russian, Arabic.",
+    "number3": "**6** export formats: SRT, VTT, TSV, TXT, JSON, Markdown.",
+    "number4": "**2** local model tiers: base and small, base by default.",
+    "dataTitle": "Where your audio goes",
+    "dataText": "Transcription runs on the **local** engine (faster-whisper) by default, so the audio stays on your machine. It only leaves when you switch the transcription mode to cloud yourself and fill in an API key, and then it goes to the endpoint you configured.",
+    "dataText2": "Voice-over defaults to a cloud endpoint whose credentials you fill in yourself; switch it to local voice-over and a local engine reads the text instead, sending nothing. The app ships no analytics SDK and shows no ads.",
+    "whoTitle": "Who builds it",
+    "whoText": "It is a personal project by SevenQi. The source, the installers and the release notes are in a public GitHub repository, published under the MIT license.",
+    "getTitle": "How to get it",
+    "getText": "The current version is **v{version}**. Installers are published on GitHub Releases, with a byte-for-byte mirror on hf-mirror for slow connections. The installers are not code-signed.",
+    "contactTitle": "Contact",
+    "contactLead": "Questions and feedback go to ",
+    "contactMid": ", or open an issue on ",
+    "contactIssues": "GitHub Issues",
+    "contactTail": "."
+  },
+  "terms": {
+    "title": "Terms of Use",
+    "updated": "Last updated: 2026-12-08",
+    "scopeTitle": "What this covers",
+    "scopeText": "This page covers the vvscribe.com website and the Vv Transcribe app you download from it.",
+    "warrantyTitle": "Provided as is",
+    "warrantyText": "The website and the app are provided as is, without any warranty of any kind, express or implied, including merchantability and fitness for a particular purpose. The app is published under the MIT license, whose disclaimer applies as well.",
+    "rightsTitle": "Your material and your rights",
+    "rightsText": "You are responsible for the rights to the audio and video you import and to the links you paste. Link fetching only works for public videos; anything behind a login or a paid tier cannot be fetched, so download it locally first and import the local file.",
+    "thirdTitle": "Third-party components",
+    "thirdText": "The app bundles third-party open-source components: faster-whisper and the Whisper models, sherpa-onnx, FFmpeg, yt-dlp and the chinese-xinhua dictionary. Each is licensed by its own upstream project, not by the MIT license of this project.",
+    "downloadTitle": "Download and install",
+    "downloadText": "Installers are published only on GitHub Releases and its mirror, and they are not code-signed. Use the links shown on this site.",
+    "privacyTitle": "Privacy",
+    "privacyLead": "What the website and the app each collect, and for how long, is described in the ",
+    "privacyLink": "Privacy Policy",
+    "privacyTail": ".",
+    "changeTitle": "Changes",
+    "changeText": "This page changes with the product; the date at the top is the date of the last change."
   },
   "error": {
     "notFoundTitle": "Page not found",
@@ -852,7 +974,7 @@
   },
   "try": {
     "title": "Try online: audio to text",
-    "lead": "No install, no sign-up: pick an audio clip and get text, entirely inside your browser. The first run downloads a ~102 MiB model; later runs use the local cache.",
+    "lead": "No install, no sign-up: pick an audio clip and get text, entirely inside your browser. The first run downloads a ~103 MiB model; later runs use the local cache.",
     "quality": "This is an online preview: accuracy is below the desktop app (homophone errors, dropped phrases, and Traditional Chinese output are possible). Text is editable and exportable as SRT / TXT; for broadcast-grade accuracy and proofreading, use the desktop app.",
     "privacy": "Audio and transcription stay inside your browser; nothing is uploaded to any server. Model files are only downloaded to your local cache.",
     "capDesktop": "One clip up to 3 minutes; for longer material use the desktop app (no length limit).",
@@ -882,6 +1004,125 @@
     "errDecode": "Could not decode this audio: try a common format (mp3 / wav / m4a).",
     "errLong": "Clip exceeds the length cap: trim it, or use the desktop app with no length limit.",
     "errSw": "Service Worker unsupported or registration failed: use a recent Chrome / Edge / Safari.",
-    "errModel": "Model load or transcription failed: check your network and retry; the desktop app is an alternative."
+    "errModel": "Model load or transcription failed: check your network and retry; the desktop app is an alternative.",
+    "specTitle": "What the demo actually runs",
+    "specLead": "The web page swaps the desktop model for a quantised one that fits in a browser. Everything else is the same: your audio is decoded and transcribed on your machine, never on ours.",
+    "specRtfNote": "RTF is how many seconds it takes to transcribe one second of audio; below 1 means faster than real time. The page computes it for every run.",
+    "specLabel": {
+      "model": "Model",
+      "runtime": "Runs in",
+      "audio": "Audio handling",
+      "download": "First download",
+      "cap": "Length cap",
+      "languages": "Languages",
+      "export": "Export",
+      "speed": "Measured speed"
+    },
+    "spec": {
+      "model": "Whisper base, q8 quantised",
+      "runtime": "ONNX Runtime WASM inside the browser, single-threaded, in a background worker",
+      "audio": "Decoded to 16 kHz mono, cut into 30-second chunks with a 5-second overlap",
+      "download": "About 103 MiB on the first run, cached locally after that",
+      "cap": "180 seconds on desktop browsers, 60 on phones",
+      "languages": "Chinese and English only",
+      "export": "SRT and TXT only",
+      "speed": "RTF 0.27-0.38 measured with these settings"
+    },
+    "diffTitle": "How it differs from the desktop app",
+    "diffLead": "The same clip does not always produce the same words in both places. Left column is this page; right column is the app you install.",
+    "diffThItem": "Item",
+    "diffThDemo": "Online demo",
+    "diffThDesktop": "Desktop app",
+    "diff": {
+      "duration": {
+        "label": "Clip length",
+        "web": "180 seconds (60 on phones)",
+        "app": "No limit - your disk and your time"
+      },
+      "model": {
+        "label": "Model",
+        "web": "Whisper base, q8, single-threaded WASM",
+        "app": "faster-whisper in base or small, multi-threaded CPU; your own cloud endpoint works too"
+      },
+      "languages": {
+        "label": "Languages",
+        "web": "Chinese and English",
+        "app": "12 languages, picked explicitly - there is no auto-detect"
+      },
+      "formats": {
+        "label": "Files you can feed it",
+        "web": "Whatever audio the browser decodes",
+        "app": "31 extensions, 14 audio and 17 video, extracted with FFmpeg"
+      },
+      "export": {
+        "label": "Export",
+        "web": "SRT, TXT",
+        "app": "srt, vtt, tsv, txt, json, md"
+      },
+      "proofread": {
+        "label": "Proofreading",
+        "web": "Edit the text by hand",
+        "app": "Local mislistening rules (Chinese), AI proofread, reference-script diffing - all suggestions only"
+      },
+      "network": {
+        "label": "Network",
+        "web": "Model download required first",
+        "app": "Once the model is on disk, transcribe, proofread and export can run offline"
+      },
+      "cli": {
+        "label": "Command line",
+        "web": "None",
+        "app": "vv transcribe, vv check, vv mcp"
+      },
+      "voice": {
+        "label": "Voice-over",
+        "web": "None",
+        "app": "Yes, cloud by default, local model optional"
+      },
+      "link": {
+        "label": "Video links",
+        "web": "None",
+        "app": "Resolve a link, download audio or video, then transcribe"
+      }
+    },
+    "fixTitle": "When the text is wrong, check these first",
+    "fixLead": "Most of the demo's mistakes are not random. Matching yours to one of these saves a rerun.",
+    "fix": {
+      "lang": {
+        "title": "Wrong language picked",
+        "text": "English audio set to Chinese (or the other way round) turns into a translation task and the whole output comes back in the wrong language. Check the dropdown and run it again."
+      },
+      "homophone": {
+        "title": "Homophones, names, terms",
+        "text": "A base model has a narrow vocabulary, so homophones and proper nouns are the least reliable part. Here you can only type over them; the desktop app has a small tier and diffs against a reference script, which catches most of it."
+      },
+      "traditional": {
+        "title": "Chinese came out traditional",
+        "text": "The demo does not convert script. The desktop app normalises to simplified Chinese after transcription."
+      },
+      "long": {
+        "title": "Clip too long",
+        "text": "Anything past 180 seconds is rejected here, and single-threaded WASM is slow on long audio. The desktop app runs the whole file in 30-second chunks."
+      }
+    },
+    "faqTitle": "Online demo questions",
+    "faq": {
+      "model": {
+        "q": "Which model is this, and is it the desktop one?",
+        "a": "The same Whisper base family, different weights and runtime: this page runs q8 quantised ONNX Runtime WASM, the app runs faster-whisper quantised weights on multiple CPU threads. Sentence splits and typos will not line up one to one."
+      },
+      "upload": {
+        "q": "Is my audio uploaded anywhere?",
+        "a": "No. The file is decoded in the page and transcribed in a browser worker. This page makes two kinds of request: the page itself, and the model files on a first run (about 103 MiB, cached afterwards)."
+      },
+      "length": {
+        "q": "Why only 180 seconds?",
+        "a": "There is only single-threaded WASM here, so longer audio means a longer wait on top of the first-run model download. 180 seconds is enough to walk the whole flow; full-length material belongs to the desktop app, which has no limit."
+      },
+      "gap": {
+        "q": "Does the demo error rate predict the app?",
+        "a": "No. Model tier, quantisation and thread count all differ, and the demo usually lands lower. To judge the app on your own material, install it and run one clip - that tells you more than any number here."
+      }
+    }
   }
 }

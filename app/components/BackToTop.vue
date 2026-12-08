@@ -7,7 +7,7 @@
   >
     <button
       v-if="visible && !bannerOpen"
-      class="fixed bottom-8 right-8 z-40 w-12 h-12 bg-brand-600 hover:bg-brand-700 text-white rounded-full shadow-lg shadow-brand-600/25 flex items-center justify-center transition-all duration-200 hover:-translate-y-1"
+      class="fixed bottom-8 right-8 z-40 w-12 h-12 bg-brand-600 hover:bg-brand-700 text-white rounded-full shadow-lg shadow-brand-600/25 flex items-center justify-center transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-1"
       @click="scrollToTop"
       :aria-label="t('common.toTop')"
     >

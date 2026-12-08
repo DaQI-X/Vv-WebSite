@@ -1,0 +1,10 @@
+{
+  "publishOn": "2026-12-11",
+  "slug": "subtitle-line-breaks",
+  "key": "linebreak",
+  "metaKey": "linebreak",
+  "minutes": 9,
+  "icon": "📏",
+  "category": "subtitle",
+  "related": ["srt-editing", "video-to-subtitles"]
+}

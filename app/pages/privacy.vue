@@ -3,12 +3,7 @@
     <div class="pt-24 pb-16">
       <div class="max-w-3xl mx-auto px-6">
         <div class="mb-12">
-          <NuxtLink :to="localePath('/')" class="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:text-brand-400 dark:hover:text-brand-400 transition-colors mb-4">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-            </svg>
-            {{ t('common.backHome') }}
-          </NuxtLink>
+          <BreadcrumbNav :items="[{ label: t('crumb.home'), to: localePath('/') }, { label: t('nav.privacy') }]" />
           <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">{{ t('privacy.title') }}</h1>
           <p class="text-gray-500 dark:text-gray-400">{{ t('privacy.updated') }}</p>
         </div>
@@ -74,6 +69,16 @@
                 <RichText :text="t(`privacy.site${i}`)" />
               </li>
             </ul>
+            <!-- Google AdSense 政策要求的三项披露：RichText 只认 **加粗**、不解析链接，所以链接必须是真 <a> -->
+            <div class="mt-3 space-y-2 text-gray-600 dark:text-gray-400 leading-relaxed">
+              <p>{{ t('privacy.googleLead') }}</p>
+              <p>
+                {{ t('privacy.googleOptOutLead') }}<a href="https://adssettings.google.com" target="_blank" rel="noopener" class="text-brand-600 dark:text-brand-400 hover:underline">{{ t('privacy.googleOptOutLink') }}</a>{{ t('privacy.googleOptOutTail') }}
+              </p>
+              <p>
+                {{ t('privacy.googleDataLead') }}<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener" class="text-brand-600 dark:text-brand-400 hover:underline">{{ t('privacy.googleDataLink') }}</a>{{ t('privacy.googleDataTail') }}
+              </p>
+            </div>
           </section>
 
           <section>

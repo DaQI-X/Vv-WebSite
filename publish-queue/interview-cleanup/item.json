@@ -1,0 +1,10 @@
+{
+  "publishOn": "2026-12-18",
+  "slug": "interview-cleanup",
+  "key": "interview",
+  "metaKey": "interview",
+  "minutes": 9,
+  "icon": "✂️",
+  "category": "workflow",
+  "related": ["srt-editing", "podcast-transcription"]
+}

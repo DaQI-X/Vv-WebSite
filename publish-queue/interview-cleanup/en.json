@@ -1,0 +1,91 @@
+{
+  "guides": {
+    "interview": {
+      "title": "Cleaning up an interview: from transcript to publishable text",
+      "lead": "The first pass of an interview transcript is not usable as-is: line breaks follow pauses, and names follow homophones. This guide walks the clean-up in the order it actually happens, and which button does each step.",
+      "fit": "For interviews, oral history and panel recordings",
+      "s1Title": "Know the edges first: three things the app does not do",
+      "s1Lead": "Of the three things that cost the most time in interview clean-up, two are on you. Say the edges out loud first, so nobody goes hunting for buttons that do not exist.",
+      "s1ImportLabel": "Material only enters as audio or video",
+      "s1ImportText": "Transcription accepts audio and video files. An existing SRT cannot be imported as subtitles into the editor; it can only come in as a reference document, read as plain text, and its timing is gone at that point. So clean-up starts from the media file - do not plan on patching someone else's subtitle file in here.",
+      "s1SpeakerLabel": "There is no speaker separation",
+      "s1SpeakerText": "The result is a list of text segments with timings. There is no dimension for who said it, and none of the six export formats carries a speaker column. If a panel needs speakers marked, add them to the text yourself while cleaning, for example Q: and A: at the start of each segment.",
+      "s1PlanLabel": "There is no editable term list",
+      "s1PlanText": "The built-in homophone correction table and the usage distinction table are constants compiled into the program. The interface cannot edit them and the command line has no option to pass a word list. Correct spellings of people, places and organisations are yours to keep - section six shows how.",
+      "s2Title": "Pass one: get the structure right",
+      "s2Lead": "Transcription breaks lines where the speaker paused, not where the sentence ends. Pass one touches no words, only structure: split what should be split, merge what belongs together, drop what is noise.",
+      "s2SplitLabel": "Split",
+      "s2SplitText": "Right-click a segment and choose split at cursor. The cut takes your caret position, and the timing is apportioned by character count between the halves. The receipt reads both new ranges back to you and says to fix them if the landing point is wrong - character-count timing is a starting point, not an answer.",
+      "s2MergeLabel": "Merge",
+      "s2MergeText": "Merge with next folds two segments into one and reports the new range and character count. When one sentence arrived as three fragments, merge first and edit once; that beats editing across three rows.",
+      "s2EditLabel": "Edit words",
+      "s2EditText": "Click into a row's text box and type. The segment gets an edited mark. Clicking a row jumps playback to that point, so an unclear phrase can be replayed with the space bar instead of dragging a progress bar around.",
+      "s2DeleteLabel": "Delete",
+      "s2DeleteText": "Deleting asks for confirmation and removes only that row: its time span stays as a gap and later rows do not slide forward. To pull the whole timeline in, use the axis shift on the toolbar. Deletion does not backfill.",
+      "s2Note": "Double-click a row's time cell to expand the start/end editor: type seconds directly, or take the current playback position as start or end. For sentence-by-sentence timing this is quicker than the right-click menu.",
+      "s3Title": "Pass two: is the whole axis off?",
+      "s3Lead": "If every line appears half a second late or a second early, that is not a per-line problem, the whole axis is shifted. Do not fix it line by line.",
+      "s3ShiftLabel": "Axis shift: every segment at once",
+      "s3ShiftText": "The axis shift control takes seconds, positive moves later and negative earlier, applied to every segment in one go. Gaps between segments do not change. Moving earlier is capped at the first segment's start - before that there is no media.",
+      "s3ShiftExample": "Example: the whole axis runs 0.4 s late, so apply -0.4 once, listen to two lines, and if it is wrong apply 0.4 to undo. Because gaps are untouched, the opposite number restores it exactly.",
+      "s3Note": "The axis bar reads out the whole span and the segment count. Note it before shifting and glance at it after - you will know immediately whether the move landed. Per-line drift is not this step's job; that is splitting and editing start/end.",
+      "s4Title": "Pass three: diff against a reference",
+      "s4Lead": "If the interview came with an outline, a script, or a draft the reporter wrote beforehand, upload it. The app diffs the transcript against it character by character and marks the differences on each segment.",
+      "s4UploadLabel": "What it accepts",
+      "s4UploadText": "txt, md, srt, docx and pdf, one file at a time - an existing reference has to be cleared before another goes in. The diff runs as soon as the upload lands and the interface reports the total; the details unfold when you press proofread.",
+      "s4HowLabel": "How the comparison works",
+      "s4HowText": "Both sides are normalised first: whitespace and a fixed set of punctuation are removed, then a character-level diff runs and the differences map back onto each segment. So a punctuation difference is not a difference; a character difference is.",
+      "s4QuirkLabel": "Three known traps",
+      "s4QuirkText": "One, normalisation does not fold case and does not convert full-width to half-width, so ABC and abc count as different. Two, an SRT reference loses repeated lines, so back-to-back identical short lines will not line up - expected, not a bug. Three, markdown headings, bold markers and links are stripped before comparing.",
+      "s4Note": "The reference diff marks differences; it changes nothing. It answers where the transcript and the draft disagree, not which one is right - in interviews the draft is often older than the recording.",
+      "s5Title": "Proofreading: two roads, both advisory",
+      "s5Lead": "Pressing proofread asks which road to take. Neither road edits your text: both produce suggestions marked on segments, and applying them is your call.",
+      "s5LocalLabel": "Local proofread",
+      "s5LocalText": "No network, no key. It walks each segment through the built-in table of forty-odd homophone mistakes plus ten usage distinctions, and attaches dictionary definitions. Chinese only: with any other transcription language the option is greyed out and the interface says why.",
+      "s5AiLabel": "AI proofread",
+      "s5AiText": "Uses the model you configured in settings, sending the whole transcript as one piece so context is available sentence by sentence. Needs an API key; without one, pressing proofread falls back to local and tells you where to fill the key in. Speed depends on the network.",
+      "s5AcceptLabel": "Accepting is one button per segment",
+      "s5AcceptText": "The diff panel offers one accept button per segment. Pressing it applies every insertion and deletion in that segment - there is no interface for cherry-picking individual changes. Read the segment before pressing: if one suggestion in it is wrong, skip the button and edit the text box yourself.",
+      "s5WarnTitle": "There is no confidence score",
+      "s5WarnText": "Neither road reports how sure it is. Local is deterministic replacement: a hit is a suggestion. The AI prompt only says to keep the original when unsure. Treat suggestions as leads, not verdicts.",
+      "s6Title": "Proper nouns: a list and a replace",
+      "s6Lead": "Names of people, places, organisations and products are the most expensive mistakes in an interview, and the homophone table does not contain them. The method is plain: have the correct spelling first, then replace everywhere.",
+      "s6ListLabel": "Step one: write the list before the interview",
+      "s6ListText": "Copy every proper noun's correct spelling out of the brief, the event handbook, the other side's business card. One per line, saved as txt. The same file is your pre-publication checklist; it is far more reliable than guessing spellings out of a transcript afterwards.",
+      "s6ReplaceLabel": "Step two: global replace after export",
+      "s6ReplaceText": "Export as TXT or SRT and run a global replace against the list in a text editor. Editing segment by segment in the app also works, but a name that appears twenty times means twenty clicks; replace is one.",
+      "s6CheckLabel": "Step three: confirm the spelling matches first",
+      "s6CheckText": "Neither replace nor diff normalises width or case, so one character of difference between your list and the file means no match at all. Spot-check two hits to confirm it is matching, then replace all with a clear conscience.",
+      "s6Note": "The built-in dictionary holds a couple of hundred thousand entries and thirty thousand idioms, but it only supplies definitions inside proofread bubbles. It does not correct, and it does not know your industry's new words. Settings can check for a dictionary update; that replaces the whole upstream dataset, it does not add your terms.",
+      "s7Title": "Before it leaves",
+      "s7Lead": "Pick the export format by who receives it; the six differ more than they look.",
+      "s7Note": "TSV carries start times only, no end. Markdown timecodes floor to whole seconds, coarser than SRT. JSON holds numeric seconds and no confidence values. SRT for the editor, TXT for the writer, and keep a JSON copy for the archive.",
+      "s7Check": "Run the structural check over the subtitle file before delivery - one command:",
+      "faq": {
+        "speaker": {
+          "q": "Can a panel recording label speakers automatically?",
+          "a": "No. The transcript has no speaker dimension and exports carry none. Mark them yourself while cleaning, for example Q: and A: or a name plus colon at the start of each segment. Once added it is ordinary text: diffs and replacements treat it like any other words."
+        },
+        "srtImport": {
+          "q": "I already have an SRT from somewhere else. Can I import it and edit?",
+          "a": "Not as subtitles. An SRT can only come in through upload reference, where it is read as plain text for diffing and its timing is discarded. To fix someone else's subtitle file, a text editor or their editing software is the direct route; this app's editor only holds segments it transcribed itself."
+        },
+        "dedupe": {
+          "q": "The diff says a line is missing, but it was clearly said in the recording?",
+          "a": "Check whether the reference is an SRT. Reading an SRT reference drops repeated lines, so two identical short lines in a row leave one, and everything after fails to line up. Upload the same content as TXT or docx and the repeats are there. Case and full-width differences also cause misses; the comparison does not normalise those."
+        },
+        "names": {
+          "q": "The same person's name keeps coming out as a homophone. Can the app remember the right spelling?",
+          "a": "It cannot. The correction and distinction tables are built-in constants, with no entry point in the interface or the command line for adding words. The workable route is the three steps in section six: write the list before the interview, global replace after export. Keep the list - the same interviewee tends to come back."
+        }
+      }
+    }
+  },
+  "meta": {
+    "interview": {
+      "title": "Interview transcript clean-up: splitting, axis shift, reference diff, proper nouns",
+      "description": "The order interview clean-up actually happens in: structure before words, axis shift for whole-timeline drift, three traps in the character-level reference diff, and handling proper nouns with a list plus replace when no term list exists.",
+      "keywords": "interview transcript clean-up, transcription proofreading, reference diff, subtitle axis shift, proper noun replacement, speaker labels"
+    }
+  }
+}
