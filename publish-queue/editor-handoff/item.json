@@ -3,7 +3,7 @@
   "slug": "editor-handoff",
   "key": "handoff",
   "metaKey": "handoff",
-  "minutes": 7,
+  "minutes": 10,
   "icon": "🤝",
   "category": "workflow",
   "related": ["srt-editing", "term-list"]

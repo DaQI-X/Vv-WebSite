@@ -1,5 +1,5 @@
 <template>
-  <GuideShell title-key="guides.formats.title" lead-key="guides.formats.lead" :minutes="8" :related="['srt-editing', 'video-to-subtitles']">
+  <GuideShell title-key="guides.formats.title" lead-key="guides.formats.lead" :minutes="10" :related="['srt-editing', 'video-to-subtitles']">
     <GuideSection :n="1" :title="t('guides.formats.s1Title')">
       <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{{ t('guides.formats.s1Lead') }}</p>
       <div class="grid sm:grid-cols-3 gap-4">
@@ -101,7 +101,31 @@
       <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ t('guides.formats.s7Note') }}</p>
     </GuideSection>
 
-    <GuideFaq prefix="guides.formats.faq" :ids="['choose', 'convert', 'cn', 'ass']" :n="8" />
+    <GuideSection :n="8" :title="t('guides.formats.s8Title')">
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{{ t('guides.formats.s8Lead') }}</p>
+      <div class="space-y-3 mb-4">
+        <div v-for="key in ['Enc', 'Srt', 'Vtt']" :key="key" class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+          <div class="font-semibold text-gray-900 dark:text-white mb-2">{{ t(`guides.formats.s8${key}Label`) }}</div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ t(`guides.formats.s8${key}Text`) }}</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ t('guides.formats.s8Note') }}</p>
+    </GuideSection>
+
+    <GuideSection :n="9" :title="t('guides.formats.s9Title')">
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{{ t('guides.formats.s9Lead') }}</p>
+      <div class="space-y-3 mb-4">
+        <div v-for="key in ['Media', 'Ref']" :key="key" class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+          <div class="font-semibold text-gray-900 dark:text-white mb-2">{{ t(`guides.formats.s9${key}Label`) }}</div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ t(`guides.formats.s9${key}Text`) }}</p>
+        </div>
+      </div>
+      <GuideCallout :title="t('guides.formats.s9CalloutTitle')">
+        {{ t('guides.formats.s9Note') }}
+      </GuideCallout>
+    </GuideSection>
+
+    <GuideFaq prefix="guides.formats.faq" :ids="['choose', 'convert', 'cn', 'ass', 'bytes', 'reimport']" :n="10" />
   </GuideShell>
 </template>
 

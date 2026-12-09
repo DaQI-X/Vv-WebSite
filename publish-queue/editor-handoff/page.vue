@@ -1,5 +1,5 @@
 <template>
-  <GuideShell title-key="guides.handoff.title" lead-key="guides.handoff.lead" :minutes="7" :related="['srt-editing', 'term-list']">
+  <GuideShell title-key="guides.handoff.title" lead-key="guides.handoff.lead" :minutes="10" :related="['srt-editing', 'term-list']">
     <GuideSection :n="1" :title="t('guides.handoff.s1Title')">
       <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{{ t('guides.handoff.s1Lead') }}</p>
       <div class="space-y-3 mb-4">
@@ -60,7 +60,30 @@
       </div>
     </GuideSection>
 
-    <GuideFaq prefix="guides.handoff.faq" :ids="['pr', 'jianying', 'offset', 'archive']" :n="6" />
+    <GuideSection :n="6" :title="t('guides.handoff.s6Title')">
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{{ t('guides.handoff.s6Lead') }}</p>
+      <div class="space-y-3 mb-4">
+        <div v-for="key in ['Clock', 'Bytes', 'Save', 'Wrap']" :key="key" class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+          <div class="font-semibold text-gray-900 dark:text-white mb-2">{{ t(`guides.handoff.s6${key}Label`) }}</div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ t(`guides.handoff.s6${key}Text`) }}</p>
+        </div>
+      </div>
+      <GuideCallout :title="t('guides.handoff.s6VerifyTitle')">
+        {{ t('guides.handoff.s6VerifyText') }}
+      </GuideCallout>
+    </GuideSection>
+
+    <GuideSection :n="7" :title="t('guides.handoff.s7Title')">
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{{ t('guides.handoff.s7Lead') }}</p>
+      <div class="space-y-3">
+        <div v-for="key in ['Time', 'Play', 'Split', 'Merge', 'Delete']" :key="key" class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+          <div class="font-semibold text-gray-900 dark:text-white mb-2">{{ t(`guides.handoff.s7${key}Label`) }}</div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ t(`guides.handoff.s7${key}Text`) }}</p>
+        </div>
+      </div>
+    </GuideSection>
+
+    <GuideFaq prefix="guides.handoff.faq" :ids="['pr', 'jianying', 'offset', 'archive', 'vttIndex']" :n="8" />
   </GuideShell>
 </template>
 

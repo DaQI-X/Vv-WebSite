@@ -3,7 +3,7 @@
   "slug": "srt-vs-vtt",
   "key": "formats",
   "metaKey": "formats",
-  "minutes": 8,
+  "minutes": 10,
   "icon": "🧾",
   "category": "subtitle",
   "related": ["srt-editing", "video-to-subtitles"]

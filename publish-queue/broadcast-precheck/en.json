@@ -7,9 +7,9 @@
       "s1Title": "Two layers: read the layer before the line",
       "s1Lead": "First question for any finding: structural layer or layout layer? The two have different natures and different fixes; reading them mixed spends effort in the wrong place.",
       "s1StructLabel": "Structural: error level, blocked in all three presets",
-      "s1StructText": "Reversed timings, overlapping neighbours, VTT with a dot where the comma belongs, replacement-character garbage: these mean a cue genuinely cannot display, or the file itself is broken. Error level in every preset, blocked regardless, exit code 1, independent of delivery spec.",
+      "s1StructText": "Reversed timings, overlapping neighbours, VTT with a dot where the comma belongs, replacement-character garbage: these mean a cue cannot display, or the file is broken. Error level in every preset, blocked regardless, exit code 1, independent of delivery spec.",
       "s1PresetLabel": "Layout: depends on the preset you picked",
-      "s1PresetText": "Lines per cue, characters per line, dwell time and reading speed belong to delivery specs. vv-default sums each rule into one line of counts and blocks nothing; broadcast-cn and netflix-cjk list every breach with the preset's cap and its source, and never write the word \"non-compliant\".",
+      "s1PresetText": "Lines per cue, characters per line, dwell time and reading speed belong to delivery specs. vv-default sums each rule into one line of counts and blocks nothing; broadcast-cn and netflix-cjk list every breach with the cap and its source, and never write \"non-compliant\".",
       "s1LevelsLabel": "warn does not block, error does",
       "s1LevelsText": "The exit code only looks at error level: a screenful of warn still exits 0. Whether to clear warnings before air is your delivery call; the checker does not make it for you.",
       "s2Title": "Three fixes: edit text, move the axis, switch preset",
@@ -17,25 +17,25 @@
       "s2FixLabel": "Edit text: too many lines on screen",
       "s2FixText": "Three lines per cue or an over-long line goes back into the app: split, merge, re-break. That is the subtitle's own problem; the axis is fine and so is the preset.",
       "s2ShiftLabel": "Move the axis: short dwell is often an axis fault",
-      "s2ShiftText": "Before deleting words over a dwell breach, look at whether the cue's in and out are simply too tight. Adjust a single segment's bounds in the timeline panel, or shift the whole track; with the axis right, the character count often falls back inside the cap.",
+      "s2ShiftText": "Before deleting words over a dwell breach, check whether the cue's in and out are simply too tight. Adjust one segment's bounds in the timeline panel, or shift the whole track; with the axis right, the count often falls back inside the cap.",
       "s2PresetLabel": "Switch preset: the cited spec is not the one you deliver under",
       "s2PresetText": "When the platform's written spec disagrees with a built-in preset, the preset is wrong, not the subtitles. Switch built-ins, or hand check a .json preset of your own.",
       "s3Title": "Walkthrough: one SRT with three kinds of fault",
-      "s3Lead": "A thirty-cue SRT run through broadcast-cn with --fps 25 produces three kinds of finding. Handle them one at a time.",
+      "s3Lead": "The walkthrough uses a thirty-cue SRT built for the purpose, so the cue numbers and deviations explain reading rather than reporting a real run. Through broadcast-cn with --fps 25 it produces three kinds of finding.",
       "s3Ex1Label": "First: reversed timing (error level)",
       "s3Ex1Text": "Cue 14 ends before it starts: structural layer, error level, exit code 1. Open the timeline and fix that cue's bounds. The preset is irrelevant here; it shows up under every preset you could pick.",
       "s3Ex2Label": "Second: three lines on screen (breach, with source)",
-      "s3Ex2Text": "Cue 7 sets three lines. A layout breach: the report gives the preset cap of two lines per cue with its source, since two lines per screen is verbatim from the broadcast spec 9.4b. Split it into two cues or merge into a neighbour; re-run and the line disappears.",
+      "s3Ex2Text": "Cue 7 sets three lines, a layout breach: the report gives the cap of two lines per cue with its source, since two lines per screen is verbatim from broadcast spec 9.4b. Split it into two cues or merge into a neighbour; re-run and the line disappears.",
       "s3Ex3Label": "Third: landings off the frame grid (info)",
-      "s3Ex3Text": "The rule that only runs with --fps 25 lists cues whose in or out does not land on this picture's frame grid. Info does not block and does not touch the exit code; whether to nudge them onto the grid depends on who receives the file.",
+      "s3Ex3Text": "The rule that runs only with --fps 25 lists cues whose in or out misses this picture's frame grid. Info blocks nothing and does not touch the exit code; whether to nudge them onto the grid depends on who receives the file.",
       "s3Note": "Re-run after fixing until the exit code is 0. Warnings may remain: that is your delivery call, not unfinished work.",
       "s4Title": "--json and custom presets: wiring the check into the routine",
       "s4JsonLabel": "--json emits the machine-readable report",
       "s4JsonText": "The same report in machine-readable form, every threshold carrying its source. Fold it into your own pre-air script and \"did the check run\" stops being a matter of conscience and becomes a matter of exit code.",
       "s4CustomLabel": "A custom preset must state all six rules",
-      "s4CustomText": "Pointing --preset at a .json requires all six rules written out, each with its source; miss one and it errors, because \"not judged\" and \"judged\" must not look alike in the report. Platform deliveries with a written spec belong on this path.",
-      "s4SameLabel": "The same validator as the interface",
-      "s4SameText": "The command judges the file on disk with the very validator the interface uses: whether the app is running changes nothing, no interface touched, no token read, no API key configured. If the two ever disagree, check first that both looked at the same file.",
+      "s4CustomText": "Pointing --preset at a .json requires all six rules written out, each with its source; miss one and it errors, because \"not judged\" and \"judged\" must not look alike in the report. Platform deliveries with a written spec belong here.",
+      "s4SameLabel": "One set of criteria, and the interface counts the same characters",
+      "s4SameText": "The judging code exists once, in the app source; vv check and the agent's check tool both route through it, and the shell holds no second copy. Characters count as code points, and the interface's split and merge receipts call the same function. It sends no request and reads no credentials, so the app being open changes nothing.",
       "s5Title": "Where it sits in the pre-air routine",
       "s5Lead": "Order matters: check judges form, not wording. Run check first and then rewrite wording widely, and the first run was for nothing.",
       "s5Step1Label": "Term replacement first",
@@ -45,7 +45,34 @@
       "s5Step3Label": "Then run check to settle form",
       "s5Step3Text": "Line counts, durations and structure get settled here. After exit code 0, touch the axis only; touching wording sends you back a step.",
       "s5Step4Label": "Export and archive last",
-      "s5Step4Text": "Export, keep the aired version as the archive copy, date and version in the filename. From then on this file is not edited; problems found later go into a new version.",
+      "s5Step4Text": "Export, keep the aired version as the archive copy, date and version in the filename. From then on this file is not edited; later problems go into a new version.",
+      "s6Title": "The command line side: arguments and exit codes",
+      "s6Lead": "Before a check can go into a script you need to know what it accepts, which pipe it writes to, and what it exits with.",
+      "s6ArgLabel": "One positional, three flags",
+      "s6ArgText": "The path resolves against the current directory, and the header prints what you typed rather than the absolute path. Its own flags are --preset, --fps and --json (--help and --version aside); hand check any of transcribe's five and it exits 2 naming them. Format is read from the content, never from a flag.",
+      "s6PipeLabel": "Report on stdout, stderr empty",
+      "s6PipeText": "A successful run writes nothing to stderr, so the report can be redirected to a file or --json piped into another program. There is no progress output: read one file, judge once, print once.",
+      "s6CodeLabel": "Three exit codes, not five",
+      "s6CodeText": "0 means no error-level finding; 1 means at least one, a completed judgement rather than a failure; 2 means the command line or the preset file cannot be used. 3 and 130 have no failure shape here: check sends no request. Above 8,000,000 bytes also lands on 2.",
+      "s7Title": "What the report looks like: locating and truncation",
+      "s7Lead": "Every finding carries a locator, and breaches are listed one by one. Knowing how the report is ordered means one fix does not require re-reading the file.",
+      "s7OrderLabel": "The order is fixed",
+      "s7OrderText": "The header gives the file, format, cue count and preset; then the two layers finding by finding; then totals and whether this run blocks; then which rules were judged and which skipped, with reasons; then where each threshold comes from.",
+      "s7LocateLabel": "Cue N is not the number written in the file",
+      "s7LocateText": "It counts appearance order from one, so the two differ whenever numbering jumps. The line number follows the quoted text: a wording breach points at the line of dialogue, a duration breach at the timing line. Quotes are cut at sixty characters.",
+      "s7JsonLabel": "--json is the same report as fields",
+      "s7JsonText": "Top level: format, cueCount, fps, exitCode, summary, checked, skipped, findings, plus the normalised preset, so each rule's numbers, cite and source travel with the report.",
+      "s7SampleNote": "Field names and nesting are real; the numbers are illustrative. The prose inside is Chinese, so key on field names, not sentences.",
+      "s8Title": "What it cannot judge",
+      "s8Lead": "Exit code 0 says the form passed. None of the following is looked at.",
+      "s8WordsLabel": "Whether the words are right",
+      "s8WordsText": "A wrong name, organisation or domain term is never reported: check takes no word-list argument and the app has no editable term list. Homophones belong to local proofreading, wording against picture to the reference diff.",
+      "s8L3Label": "The four rewrites of a translation script",
+      "s8L3Text": "Dropping punctuation for half-width spaces, turning digits into words, capping a repeated line, cutting sentence-initial filler: all four mean rewriting the script, which faces the two rules of no automatic rewriting and faithful transcription. That scope note is printed at the end of every report.",
+      "s8GapLabel": "Gaps are off, the grid is half judged",
+      "s8GapText": "Neighbour gaps are off in all three presets: the app's axis only guarantees no overlap, so judging gaps would flag its own output. Even with --fps the grid rule only says whether landings sit on this picture's grid, not the spec's three-frame error sentence.",
+      "s8DiskLabel": "It judges the file on disk",
+      "s8DiskText": "Edits made in the app do not reach check until the file is exported again, and check changes not one byte. There is no run-check button in the interface: what shipped this round is the criteria and two ways of reading them, the command line and the agent tool.",
       "faq": {
         "default": {
           "q": "Is vv-default enough for self-published work?",
@@ -57,11 +84,19 @@
         },
         "windows": {
           "q": "There is no vv command on Windows. Now what?",
-          "a": "The command line currently ships only with the macOS package, at Contents/Resources/bin/vv; the .cmd launcher Windows would need has no machine here to verify it, so nothing unverified was written. On Windows, run the same validator on the same file in the interface: the results match the command line."
+          "a": "The command line currently ships only with the macOS package, at Contents/Resources/bin/vv; the .cmd launcher Windows would need has no machine here to verify it, so nothing unverified was written. There is no run-check button in the interface to stand in for it either, so on Windows this pass is still a manual one, cue by cue against the same preset."
         },
         "fps": {
           "q": "Why did the frame-grid rule not run?",
           "a": "An SRT carries no frame rate and no reference audio, so the rule cannot judge offline; it runs only with --fps, and only emits info without blocking. The spec's tolerance is three frames to begin with, and all the rule judges is whether landings sit on this picture's grid."
+        },
+        "script": {
+          "q": "The report prose is Chinese. Can a script still use --json?",
+          "a": "Key on the fields, not the sentences: layer, level, rule and the three counters in summary are stable, and preset.rules carries every threshold with its cite and source. The tool itself has no English version, so message, checked and skipped come out in Chinese; those columns are for a human to read."
+        },
+        "rerun": {
+          "q": "Do I have to re-run the whole file after a fix?",
+          "a": "Yes. check reads the file once, judges and exits; it watches nothing. Fix one cue at a time, export again, run again, and let the exit code be the only evidence. Do not script a rewrite of the whole axis: the delivery presets list every breach, so one re-run tells you what is left."
         }
       }
     }
@@ -69,7 +104,7 @@
   "meta": {
     "precheck": {
       "title": "Pre-air self-check: reading and fixing the vv check report",
-      "description": "The vv check report has a structural layer and a layout layer, and the exit code only watches error level; the three fixes of text, axis and preset; what --json and a custom six-rule preset are for; and the order of replace, diff, check, archive.",
+      "description": "The vv check report has a structural layer and a layout layer, and the exit code only watches error level; the three fixes of text, axis and preset; which arguments the command takes, which pipe the report goes to, what fields --json has, and the things it cannot judge.",
       "keywords": "vv check, subtitle check, exit code, subtitle preset, pre-air self-check, SRT errors"
     }
   }

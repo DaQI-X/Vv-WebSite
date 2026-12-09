@@ -3,7 +3,7 @@
   "slug": "term-list",
   "key": "termlist",
   "metaKey": "termlist",
-  "minutes": 7,
+  "minutes": 9,
   "icon": "📇",
   "category": "workflow",
   "related": ["interview-cleanup", "srt-editing"]

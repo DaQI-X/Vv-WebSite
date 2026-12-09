@@ -88,7 +88,18 @@
       <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ t('guides.podcast.s8Note') }}</p>
     </GuideSection>
 
-    <GuideFaq prefix="guides.podcast.faq" :ids="['speakers', 'mixed', 'long', 'free']" :n="9" />
+    <GuideSection :n="9" :title="t('guides.podcast.s9Title')">
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{{ t('guides.podcast.s9Lead') }}</p>
+      <div class="space-y-3 mb-4">
+        <div v-for="key in ['Feed', 'Mem', 'Cancel']" :key="key" class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+          <div class="font-semibold text-gray-900 dark:text-white mb-2">{{ t(`guides.podcast.s9${key}Label`) }}</div>
+          <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ t(`guides.podcast.s9${key}Text`) }}</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ t('guides.podcast.s9Note') }}</p>
+    </GuideSection>
+
+    <GuideFaq prefix="guides.podcast.faq" :ids="['speakers', 'mixed', 'long', 'free']" :n="10" />
   </GuideShell>
 </template>
 

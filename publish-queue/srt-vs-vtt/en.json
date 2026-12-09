@@ -134,6 +134,23 @@
       "s7Title": "Run one command after fixing",
       "s7Lead": "Format faults all live in the structural layer, so one command clears them - no need to open a player and squint.",
       "s7Note": "Check both files, one SRT and one VTT, and look at what the report says about timestamps. The same fault can land at different levels in the two files. That is correct, not the command being flaky.",
+      "s8Title": "What lands on disk: one byte shape",
+      "s8Lead": "The export button and vv transcribe build the text with the same function, so one transcript produces the same bytes either way.",
+      "s8EncLabel": "UTF-8, no BOM, LF endings",
+      "s8EncText": "Both write paths hand the filesystem utf-8 and add no BOM; lines are joined with a newline and never converted to CRLF. The read side is looser about line endings - CRLF, CR and LF all count as breaks, so a file resaved elsewhere still parses.",
+      "s8SrtLabel": "SRT: counters start at 1, one blank line between cues",
+      "s8SrtText": "Three lines per cue: counter, timing line, text. Counters are renumbered at export time from the segment order, starting at 1, so splits, merges and deletions never leave a gap. One blank line separates cues, and the file ends with a single newline.",
+      "s8VttLabel": "VTT: a header and timing lines, nothing else",
+      "s8VttText": "Line one is WEBVTT, line two is empty, and each cue after that is a timing line plus its text. No cue identifiers, no line, align or position settings, no STYLE block. Position and style leave the app empty.",
+      "s8Note": "Milliseconds are truncated, not rounded: 6.0004 seconds is written as 6,000. Cue text goes out verbatim, with no rewrapping and no blank lines removed. A cue containing an empty line splits into two blocks, and the second has no timing line - vv check reports a structural error.",
+      "s9Title": "Reading back in: what gets through",
+      "s9Lead": "Export is one-way. The media slot does not take subtitle files, and text only comes back in through the reference slot.",
+      "s9MediaLabel": "The media picker takes audio and video only",
+      "s9MediaText": "Its whitelist is 14 audio extensions plus 17 video extensions, and files dropped onto the window are judged against the same list. Subtitle files are not on it.",
+      "s9RefLabel": "The reference slot takes five extensions, SRT among them",
+      "s9RefText": "That slot accepts txt, md, srt, docx and pdf; vtt, tsv, json and ass are not in it. Reading an SRT keeps only the dialogue: counters and timing lines are dropped whole, angle-bracket markup is stripped, and identical lines are deduplicated, so a short line spoken twice loses one occurrence.",
+      "s9CalloutTitle": "Finish the timeline before exporting",
+      "s9Note": "The only way to read a timeline back is vv check, which takes the file on disk as text, decides SRT or VTT from content, and stops at 8 MB; it reports and never rewrites. What history keeps is the TXT export, also without a timeline. After export, edits happen in a text editor and get verified with another check.",
       "faq": {
         "choose": {
           "q": "Making subtitles for the first time - which one do I pick?",
@@ -150,6 +167,14 @@
         "ass": {
           "q": "Can I carry styles across in ASS?",
           "a": "This app neither generates nor parses ASS, so an ASS file cannot be imported. Keep the style layer in post: produce SRT here, and let the other side apply ASS or build the styles inside their project. Burn the text in only if styles matter and nobody is doing post."
+        },
+        "bytes": {
+          "q": "Can the export write CRLF, or add a BOM?",
+          "a": "There is no switch for it. The UI export and vv transcribe both write UTF-8 without a BOM and with LF endings. If the receiver insists on CRLF or a BOM, resave the file once in a text editor. It still parses here afterwards, because a BOM and all three line endings are accepted, and the findings do not change."
+        },
+        "reimport": {
+          "q": "Can an exported SRT come back into the app for more editing?",
+          "a": "No. The media picker takes audio and video only, the reference slot accepts SRT but drops every timing line, and the copy kept in history is TXT, also without a timeline. Finish timing edits before exporting. An already exported file is edited in a text editor and then verified with vv check."
         }
       }
     }

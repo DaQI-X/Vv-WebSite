@@ -151,5 +151,6 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "content(guides): 发布到期指南 ($(date -u +%F))"
+          # 部署在本趟的 Deploy 步骤里已经做完，[skip ci] 免得这次提交再拉起一遍 deploy.yml 重传同一份产物
+          git commit -m "content(guides): 发布到期指南 ($(date -u +%F)) [skip ci]"
           git push origin HEAD:main

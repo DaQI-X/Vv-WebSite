@@ -100,7 +100,17 @@
       <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ t('guides.srt.s9Note') }}</p>
     </GuideSection>
 
-    <GuideFaq prefix="guides.srt.faq" :ids="['vtt', 'external', 'precision', 'text']" :n="10" />
+    <GuideSection :n="10" :title="t('guides.srt.s10Title')">
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{{ t('guides.srt.s10Lead') }}</p>
+      <div class="space-y-3">
+        <div v-for="key in ['Floor', 'Zero', 'Empty']" :key="key" class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+          <div class="font-semibold text-gray-900 dark:text-white mb-2">{{ t(`guides.srt.s10${key}Label`) }}</div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ t(`guides.srt.s10${key}Text`) }}</p>
+        </div>
+      </div>
+    </GuideSection>
+
+    <GuideFaq prefix="guides.srt.faq" :ids="['vtt', 'external', 'precision', 'text']" :n="11" />
   </GuideShell>
 </template>
 

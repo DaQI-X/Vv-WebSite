@@ -26,9 +26,9 @@
       "s3SymptomLabel": "Confirm the symptom first",
       "s3SymptomText": "Everything early or late by the same amount is a shifted axis. Only some cues off is not a shift, it is a re-ordered cut. The two get different fixes, so tell them apart before touching anything.",
       "s3ShiftLabel": "Shift the whole track",
-      "s3ShiftText": "The timeline panel's axis offset takes one number in seconds and moves every cue together. Dragging dozens of cues into place by hand never lands as even as one whole-track shift.",
+      "s3ShiftText": "The axis offset button beside the whole-track readout takes one number in seconds: positive later, negative earlier, applied to every segment equally. Forward travel stops where the earliest segment would reach zero. The shift rewrites the segment times themselves, so the exported file carries the offset and nobody downstream moves the track again.",
       "s3UndoLabel": "Shifts are reversible",
-      "s3UndoText": "Enter the opposite number and you are back where you started, no residue. Try two seconds first to confirm the direction, then enter the full amount.",
+      "s3UndoText": "Distances between segments never change, so entering the opposite number once is an exact undo. Try two seconds to confirm the direction, then the full amount.",
       "s4Title": "After a re-cut: diff the reference script to see what changed",
       "s4Lead": "A re-cut moves more than timecodes; the narration may have been re-recorded or the sentence order swapped.",
       "s4DiffLabel": "Diff against the new script",
@@ -45,6 +45,30 @@
       "s5ArchiveText": "Archived subtitles stay as they aired and are not corrected backwards. Mistakes found later go into a new version; the historical file records what went out that day.",
       "s5HandoffLabel": "What to hand over each time",
       "s5HandoffText": "Always the currently active version, plus one line of context: which cut of the picture it matches. Subtitle and picture versions get locked together as a pair, or the next axis shift cannot even be diagnosed.",
+      "s6Title": "What the handed-over file contains",
+      "s6Lead": "One script written to disk has one fixed shape: timecode style, BOM or none, line ending. The answers are stated here so the receiving side checks against the file after import instead of guessing.",
+      "s6ClockLabel": "Timecodes and numbering",
+      "s6ClockText": "SRT timecodes run hours:minutes:seconds,milliseconds, comma before the milliseconds; numbering counts up from 1, one blank line between cues. VTT swaps the comma for a dot, opens with a WEBVTT line, and carries no numbering line. Milliseconds are floored, not rounded: a segment starting at 1.9994 seconds is written 00:00:01,999, never 2,000.",
+      "s6BytesLabel": "Encoding, line endings, file end",
+      "s6BytesText": "Files are UTF-8 with no BOM. The only line ending is LF; CRLF never appears. SRT and VTT close with a single newline after the last text line, no extra blank line; TSV and TXT do not even end with a newline.",
+      "s6SaveLabel": "Save As and the default filename",
+      "s6SaveText": "Export goes through the system Save As panel, never to a fixed path. The suggested name is the source filename re-extended for the chosen format, or transcript when there is none. One format per pass: two formats means exporting twice. Cancel and nothing is written.",
+      "s6WrapLabel": "Wrapping is not the exporter's job",
+      "s6WrapText": "File text matches the app character for character: a one-line segment becomes a one-line cue. The exporter never re-wraps and no per-line character limit exists to switch on; type a line break and the cue occupies two lines in the file. The thresholds themselves live in the line-breaks guide.",
+      "s6VerifyTitle": "Three numbers to check after import",
+      "s6VerifyText": "With the track on the timeline, check three numbers: the first cue's in and out, the last cue's in and out, the cue count. Matching the file's head and tail and the segment count here means nothing deformed in transit. If not, first confirm both sides opened the same file.",
+      "s7Title": "Cue breaks: the six right-click actions",
+      "s7Lead": "Right-click any row for six menu items: edit this segment's times, set start to playhead, set end to playhead, split at the caret, merge with the next segment, delete this segment. Fix cue breaks here before handing over; do not leave the editor to redo them.",
+      "s7TimeLabel": "Edit this segment's times",
+      "s7TimeText": "The first item unfolds an editor strip under the row; double-clicking the time readout opens the same strip. The two fields take plain seconds, not a timecode; the capture button copies the player's position into the field. Three gates: start no earlier than zero, end after start, no overlap with either neighbour. A refusal names which segment to fix first.",
+      "s7PlayLabel": "Set start or end to the playhead",
+      "s7PlayText": "These two land in one step without the strip: the playhead's current second becomes the new start or end, through the same gates as typing the number in. For lining a cue up with the moment speech begins, they beat entering digits.",
+      "s7SplitLabel": "Split at the caret",
+      "s7SplitText": "Caret between two characters, right-click, split: one segment becomes two. Text is cut at the caret and the duration shared by the halves' character counts; the playhead is not consulted. If the landing point is off, fix each half with the time editor's capture button. With the caret outside the row's text one half would be empty, and the split is refused.",
+      "s7MergeLabel": "Merge with the next segment",
+      "s7MergeText": "Merging only goes forward into the next segment; on the last row the item cannot be picked. Texts join as they are, no space inserted, nothing trimmed. The end becomes the next segment's end, and a gap between the two now counts inside the merged duration; the receipt says which seconds it swallowed.",
+      "s7DeleteLabel": "Delete this segment: a hole, not a shift",
+      "s7DeleteText": "Deleting asks for one confirmation that spells out what stays behind: empty time between the neighbours, later rows not pulled forward. Auto-closing would rewrite rows you never meant to touch, so it does not happen; to pull the track in, use the axis offset. The final segment cannot be deleted. Numbering is assigned at export by row order, so numbers stay gapless from 1.",
       "faq": {
         "pr": {
           "q": "Does Premiere only take SRT?",
@@ -61,6 +85,10 @@
         "archive": {
           "q": "The editor's final cut has two fewer lines than the aired version. Which subtitles are correct?",
           "a": "Each is correct for its own version: the archive follows what aired, the final cut gets its own file. Neither overwrites the other. Six months from now, whoever pulls the old episode needs the subtitles that match that cut of the picture."
+        },
+        "vttIndex": {
+          "q": "Why does our VTT have no numbers in front of the cues?",
+          "a": "The WebVTT format itself does not require a cue identifier: a cue may consist of just a timecode line and its text, and players position by timecode. Mandatory numbering belongs to SRT. Our VTT follows the format and omits the numbering line. If a delivery spec on the receiving end asks for numbered VTT, that is an agreement between the two sides, not something the format provides."
         }
       }
     }
@@ -68,8 +96,8 @@
   "meta": {
     "handoff": {
       "title": "Subtitle handoff: working with Premiere and CapCut without rework",
-      "description": "Which export format to hand the editor after proofing, running vv check before the handoff, rescuing shifted timings with a whole-track offset after a re-cut, diffing the reference script for wording changes, and keeping archive and aired versions separate.",
-      "keywords": "subtitle handoff, Premiere subtitle import, CapCut subtitles, SRT export, timing offset, subtitle versioning"
+      "description": "Which export format to hand the editor after proofing, what the file's timecodes, encoding and line endings actually look like, running vv check before the handoff, fixing cue breaks with the row menu, rescuing shifted timings with a whole-track offset after a re-cut, and keeping archive and aired versions separate.",
+      "keywords": "subtitle handoff, Premiere subtitle import, CapCut subtitles, SRT export, SRT BOM, timing offset, cue splitting, subtitle versioning"
     }
   }
 }

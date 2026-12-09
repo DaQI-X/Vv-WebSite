@@ -3,7 +3,7 @@
   "slug": "broadcast-precheck",
   "key": "precheck",
   "metaKey": "precheck",
-  "minutes": 8,
+  "minutes": 10,
   "icon": "✅",
   "category": "check",
   "related": ["srt-editing", "video-to-subtitles"]

@@ -29,7 +29,16 @@
       "s8DeleteText": "Deleting a cue takes it off the axis; the previous cue does not stretch to fill and later rows do not move up. Check whether the next cue's start needs adjusting; to pull everything forward, use axis shift.",
       "s8RightLabel": "Six actions on right-click",
       "s8RightText": "Right-click a row: edit this cue's start and end, set start to playhead, set end to playhead, split at caret, merge with next, delete this cue. Splitting and merging both change dwell time, so run check again afterwards.",
-      "s8Note": "These moves only touch timing and segmentation, never the recognised words. To change the words, go back to proofreading."
+      "s8Note": "These moves only touch timing and segmentation, never the recognised words. To change the words, go back to proofreading.",
+      "s9Title": "Long episodes: one pass, and cancelling keeps nothing",
+      "s9Lead": "An episode over 60 minutes travels the same path: the whole file is converted to 16kHz mono WAV and then handed to the local engine in one go. The app does not slice long audio, and there is no resume.",
+      "s9FeedLabel": "Progress is measured in audio position",
+      "s9FeedText": "The whole file goes to the engine as a single request; the engine emits one line per finished sentence and the interface puts it on screen as it lands. The denominator of the progress bar is total duration: 30 minutes into a 60-minute episode, the bar reads half.",
+      "s9MemLabel": "What a two-hour episode takes up",
+      "s9MemText": "The engine reads the whole thing into a 16kHz mono float array, about 3.8MB of memory per minute of audio and roughly 460MB for two hours. Two temporary WAVs sit on disk as well, the one the app extracted and the one the engine decodes again, at about 1.9MB per minute; both are deleted when the run ends.",
+      "s9CancelLabel": "Cancelling discards, it does not pause",
+      "s9CancelText": "The cancel button works during extraction as well as during transcription, but afterwards the interface returns to its initial state and the sentences already on screen are cleared with it. A stream that breaks before its completion signal counts as a failure too, so a half result is never handed over as finished.",
+      "s9Note": "Two more hard limits: with the file on a removable or network drive, the job aborts if probing does not answer within 30 seconds or extraction adds no bytes for 90 straight seconds, and you are told to copy it locally first. While a run is in flight, changing tier, restarting the engine and stopping it are all refused."
     }
   }
 }

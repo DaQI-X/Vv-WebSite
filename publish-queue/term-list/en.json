@@ -2,7 +2,7 @@
   "guides": {
     "termlist": {
       "title": "Building a term list: let a proper noun be wrong exactly once",
-      "lead": "The app has no editable term list, and the built-in correction table does not know your industry's words. This guide covers what an external list should hold, the three steps where it is used, and the two traps global replace sets.",
+      "lead": "The app has no editable term list, and the built-in correction table does not know your industry's words. This guide covers what an external list should hold, the three steps where it is used, the two traps global replace sets, what each correction layer inside the app may change, and how much word material the AI prompt ever sees.",
       "fit": "For anyone publishing repeatedly in one field, where one wrong name sticks with readers",
       "s1Title": "First, see what you already have",
       "s1Lead": "Before building a list, work out what the two built-in word sources each cover. Do not take over their job, and do not expect them to take yours.",
@@ -65,6 +65,32 @@
       "s5PerText": "New guests and new terms get their own file for that episode, merged into the master after publication or kept as that episode's archive. Archived subtitles stay as they went out; history is not rewritten - the old file records what was published that day.",
       "s5OwnerLabel": "The source column names who confirmed it",
       "s5OwnerText": "When someone new takes over, knowing who confirmed a spelling is worth more than the spelling itself. They can ask the same person instead of guessing why the previous editor wrote it that way.",
+      "s6Title": "Three correction layers: who may change words",
+      "s6Lead": "Local proofread runs the rules; AI proofread runs the same rules, then adds a model. What each layer owns decides where your list acts.",
+      "s6RuleLabel": "Layer one: the correction table, 46 pairs",
+      "s6RuleText": "Forty-six hard-coded pairs: thirty-five homophone fixes, nine idiom misspellings, two usage forms. Every proofread walks the table in order and replaces wrong forms globally; fired pairs also enter the AI prompt as corrected clues. Ten more entries are usage distinctions - both sides legitimate words, so blind replacement would flip correct text and inverse pairs would cancel out. Those ten never replace; they ride along in the prompt, one guidance line each. Both tables are code constants; no field anywhere accepts terms.",
+      "s6DictLabel": "Layer two: definitions, no replacements",
+      "s6DictText": "Two data files ship inside the installer: ci.json, about 26 MB and 264,000 entries; idiom.json, about 10 MB and some 31,000 idioms. Both load into memory at startup. Proofread changes and diff explanations can carry one definition line each, cut to forty characters in the bubble. The dictionary says what a word means and has no path for adding words: an update swaps in a newer upstream release whole, verified per file by byte count and SHA-256.",
+      "s6AiLabel": "Layer three: the model, fed by the first two",
+      "s6AiText": "The AI prompt has five parts: base instructions, the text after table replacement, corrected-pair clues, all ten distinctions, and at most twenty definitions, sent to the model saved in proofread settings. A word missing from that prompt does not exist for the model, and no part leads from your industry's terms.",
+      "s6Note": "The division is clean: general homophones belong to these three layers; your list carries only the proper nouns they cannot know, and acts after export.",
+      "s7Title": "Four numeric caps in the AI prompt",
+      "s7Lead": "Dictionary material never reaches the prompt in full. Four hard-coded numbers cap what the model sees.",
+      "s7CutLabel": "Slicing: two-to-four-character Chinese runs",
+      "s7CutText": "Candidates come from one regex: runs of two to four consecutive Chinese characters, deduplicated; letters and digits never take part. This is slicing, not segmentation - a longer run yields four-character pieces from the front, and a tail under two characters is dropped. A five-character name is never looked up whole; at best its four-character prefix is.",
+      "s7CountLabel": "Fifty looked up, twenty used",
+      "s7CountText": "Only the first fifty deduplicated candidates are queried; the rest never reach the dictionary. Of the definitions found, only the first twenty enter the prompt, one line each. In longer texts the later words never get a turn: a word's chance depends on how early it appears.",
+      "s7DistLabel": "Distinctions: all ten, every time",
+      "s7DistText": "Sent in full every time: the ten distinctions, each with its criterion line; the model must choose by meaning and keep the original when unsure. For both-words-valid mistakes, these are the only fully written human rules in the prompt.",
+      "s7Note": "The caps add up to one sentence: your term list never reaches the prompt, and the dictionary contributes at most twenty lines. Fix deterministic misspellings by replace-after-export, not by assuming the model saw your list.",
+      "s8Title": "No term field in settings; one thing restarts the engine",
+      "s8Lead": "Where do I add custom terms is a common question; the answer is nowhere. What settings holds, and what saving triggers, needs saying separately.",
+      "s8ProfileLabel": "Proofread settings store credentials, not words",
+      "s8ProfileText": "The proofread tab holds up to three cloud profiles - provider, endpoint, API key, model name - saved on the spot from the dialog, plus the dictionary version and its update-check button. No field takes terms or replacement pairs. The main process accepts a custom prompt-template parameter, but the interface never exposes it, so there is no side door either.",
+      "s8RestartLabel": "Only a tier change restarts the engine",
+      "s8RestartText": "Saving settings restarts the local engine in one case only: the tier moved between FAST and PRECISE. The offline flag is fixed when the engine spawns, so a new tier applies only after a restart; a running transcription withholds it and the app asks you to restart by hand afterwards. Saving proofread credentials never touches the engine.",
+      "s8NoModelLabel": "With no model configured",
+      "s8NoModelText": "With no model saved, pressing proofread skips the mode dialog, runs local proofread, and shows one notice: for context-aware results, add an API key under Settings, proofread tab. If the language is not Chinese, local proofread is unavailable - table and dictionary are Chinese-only - and with no model either, the button only points to the same settings page.",
       "faq": {
         "ai": {
           "q": "Does AI proofread read my term list?",
@@ -81,6 +107,10 @@
         "share": {
           "q": "What format should the list be in to share with colleagues?",
           "a": "Plain text, one entry per line, tab or comma separated. Every editor opens it and any spreadsheet sorts and deduplicates it. Avoid formatted documents: copy and paste carries invisible characters in, and then replace silently matches nothing with no clue why."
+        },
+        "hot": {
+          "q": "Can I feed my term list to the engine as hotwords?",
+          "a": "No. The local engine is spawned with the tier's model and takes the language per request; nothing word-shaped goes in. The vv command line accepts an output path, a format, a language and a profile id for transcribe, and the interface has no hotword field either. Wrong words from the engine are handled afterwards by the three proofread layers and by replace-after-export against your list."
         }
       }
     }
@@ -88,8 +118,8 @@
   "meta": {
     "termlist": {
       "title": "Building a subtitle term list: proper nouns wrong exactly once",
-      "description": "The app has no editable term list and the built-in tables do not know domain words. Four columns for an external list, the three flow steps where it is used, and the width and ordering traps in global replace.",
-      "keywords": "term list, proper noun spelling, subtitle global replace, homophone correction table, dictionary update, maintaining a name list"
+      "description": "The app has no editable term list and the built-in tables do not know domain words. Four columns for an external list, the three flow steps where it is used, what each correction layer may change, the numeric caps in the AI prompt, and the width and ordering traps in global replace.",
+      "keywords": "term list, proper noun spelling, subtitle global replace, homophone correction table, AI proofread prompt, dictionary update, maintaining a name list"
     }
   }
 }

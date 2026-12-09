@@ -1,5 +1,5 @@
 <template>
-  <GuideShell title-key="guides.termlist.title" lead-key="guides.termlist.lead" :minutes="7" :related="['interview-cleanup', 'srt-editing']">
+  <GuideShell title-key="guides.termlist.title" lead-key="guides.termlist.lead" :minutes="9" :related="['interview-cleanup', 'srt-editing']">
     <GuideSection :n="1" :title="t('guides.termlist.s1Title')">
       <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{{ t('guides.termlist.s1Lead') }}</p>
       <div class="space-y-3">
@@ -67,7 +67,39 @@
       </div>
     </GuideSection>
 
-    <GuideFaq prefix="guides.termlist.faq" :ids="['ai', 'dict', 'cli', 'share']" :n="6" />
+    <GuideSection :n="6" :title="t('guides.termlist.s6Title')">
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{{ t('guides.termlist.s6Lead') }}</p>
+      <div class="space-y-3 mb-4">
+        <div v-for="key in ['Rule', 'Dict', 'Ai']" :key="key" class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+          <div class="font-semibold text-gray-900 dark:text-white mb-2">{{ t(`guides.termlist.s6${key}Label`) }}</div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ t(`guides.termlist.s6${key}Text`) }}</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ t('guides.termlist.s6Note') }}</p>
+    </GuideSection>
+
+    <GuideSection :n="7" :title="t('guides.termlist.s7Title')">
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{{ t('guides.termlist.s7Lead') }}</p>
+      <div class="space-y-3 mb-4">
+        <div v-for="key in ['Cut', 'Count', 'Dist']" :key="key" class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+          <div class="font-semibold text-gray-900 dark:text-white mb-2">{{ t(`guides.termlist.s7${key}Label`) }}</div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ t(`guides.termlist.s7${key}Text`) }}</p>
+        </div>
+      </div>
+      <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ t('guides.termlist.s7Note') }}</p>
+    </GuideSection>
+
+    <GuideSection :n="8" :title="t('guides.termlist.s8Title')">
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{{ t('guides.termlist.s8Lead') }}</p>
+      <div class="space-y-3">
+        <div v-for="key in ['Profile', 'Restart', 'NoModel']" :key="key" class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+          <div class="font-semibold text-gray-900 dark:text-white mb-2">{{ t(`guides.termlist.s8${key}Label`) }}</div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ t(`guides.termlist.s8${key}Text`) }}</p>
+        </div>
+      </div>
+    </GuideSection>
+
+    <GuideFaq prefix="guides.termlist.faq" :ids="['ai', 'dict', 'cli', 'share', 'hot']" :n="9" />
   </GuideShell>
 </template>
 

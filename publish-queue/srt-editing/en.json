@@ -28,7 +28,15 @@
       "s9GapText": "Whether neighbours must leave a gap is off in all three presets: flagging your own legitimate output red across the board is worse than missing it. To enforce it, set it to error in your own preset.",
       "s9FpsLabel": "The frame-grid rule needs --fps",
       "s9FpsText": "An SRT carries no frame rate, so whether landings sit on the frame grid cannot be judged offline. It runs only with --fps, and only emits info without blocking.",
-      "s9Note": "Keep your own preset together with its sources: next time someone asks why a cue was flagged, the cite and source in the report are the answer."
+      "s9Note": "Keep your own preset together with its sources: next time someone asks why a cue was flagged, the cite and source in the report are the answer.",
+      "s10Title": "Timecode edge cases",
+      "s10Lead": "The gates in the editor only cover what you change by hand. Segments from the engine go in and come out as they are, and export writes them verbatim.",
+      "s10FloorLabel": "No ceiling on the end time",
+      "s10FloorText": "The end field is not capped at the media duration: type a value longer than the recording and nothing objects, export writes both numbers. Hours do not wrap at 24 either, so 25 hours comes out as 25:00:00,000.",
+      "s10ZeroLabel": "Zero length and overlap",
+      "s10ZeroText": "By hand, an end equal to or earlier than the start and an overlap with a neighbour are both refused on the spot. Engine output never passes those gates: if either shows up it lands in the file unchanged, and vv check reports it as an error.",
+      "s10EmptyLabel": "Text can be cleared",
+      "s10EmptyText": "The text box in a row runs no validation; deleting everything takes effect at once. Export does not skip the segment: the file keeps a counter and a timing line with no dialogue underneath. vv check only warns, reading it as a deliberate pause."
     }
   }
 }
