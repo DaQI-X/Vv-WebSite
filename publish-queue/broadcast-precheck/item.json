@@ -1,0 +1,10 @@
+{
+  "publishOn": "2026-12-29",
+  "slug": "broadcast-precheck",
+  "key": "precheck",
+  "metaKey": "precheck",
+  "minutes": 8,
+  "icon": "✅",
+  "category": "check",
+  "related": ["srt-editing", "video-to-subtitles"]
+}

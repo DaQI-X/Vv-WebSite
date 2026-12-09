@@ -1,0 +1,76 @@
+{
+  "guides": {
+    "precheck": {
+      "title": "Pre-air self-check: reading and fixing the vv check report",
+      "lead": "The point of running check is not the report itself: which layer each line comes from, why the exit code is what it is, and whether a finding gets fixed by editing text, moving the axis, or switching preset. This guide walks one real self-check in order.",
+      "fit": "For: people who want \"the check ran\" to be a fixed step of the delivery routine",
+      "s1Title": "Two layers: read the layer before the line",
+      "s1Lead": "First question for any finding: structural layer or layout layer? The two have different natures and different fixes; reading them mixed spends effort in the wrong place.",
+      "s1StructLabel": "Structural: error level, blocked in all three presets",
+      "s1StructText": "Reversed timings, overlapping neighbours, VTT with a dot where the comma belongs, replacement-character garbage: these mean a cue genuinely cannot display, or the file itself is broken. Error level in every preset, blocked regardless, exit code 1, independent of delivery spec.",
+      "s1PresetLabel": "Layout: depends on the preset you picked",
+      "s1PresetText": "Lines per cue, characters per line, dwell time and reading speed belong to delivery specs. vv-default sums each rule into one line of counts and blocks nothing; broadcast-cn and netflix-cjk list every breach with the preset's cap and its source, and never write the word \"non-compliant\".",
+      "s1LevelsLabel": "warn does not block, error does",
+      "s1LevelsText": "The exit code only looks at error level: a screenful of warn still exits 0. Whether to clear warnings before air is your delivery call; the checker does not make it for you.",
+      "s2Title": "Three fixes: edit text, move the axis, switch preset",
+      "s2Lead": "Every line in the report ends in one of three actions. Pick the wrong one and a rework round is wasted.",
+      "s2FixLabel": "Edit text: too many lines on screen",
+      "s2FixText": "Three lines per cue or an over-long line goes back into the app: split, merge, re-break. That is the subtitle's own problem; the axis is fine and so is the preset.",
+      "s2ShiftLabel": "Move the axis: short dwell is often an axis fault",
+      "s2ShiftText": "Before deleting words over a dwell breach, look at whether the cue's in and out are simply too tight. Adjust a single segment's bounds in the timeline panel, or shift the whole track; with the axis right, the character count often falls back inside the cap.",
+      "s2PresetLabel": "Switch preset: the cited spec is not the one you deliver under",
+      "s2PresetText": "When the platform's written spec disagrees with a built-in preset, the preset is wrong, not the subtitles. Switch built-ins, or hand check a .json preset of your own.",
+      "s3Title": "Walkthrough: one SRT with three kinds of fault",
+      "s3Lead": "A thirty-cue SRT run through broadcast-cn with --fps 25 produces three kinds of finding. Handle them one at a time.",
+      "s3Ex1Label": "First: reversed timing (error level)",
+      "s3Ex1Text": "Cue 14 ends before it starts: structural layer, error level, exit code 1. Open the timeline and fix that cue's bounds. The preset is irrelevant here; it shows up under every preset you could pick.",
+      "s3Ex2Label": "Second: three lines on screen (breach, with source)",
+      "s3Ex2Text": "Cue 7 sets three lines. A layout breach: the report gives the preset cap of two lines per cue with its source, since two lines per screen is verbatim from the broadcast spec 9.4b. Split it into two cues or merge into a neighbour; re-run and the line disappears.",
+      "s3Ex3Label": "Third: landings off the frame grid (info)",
+      "s3Ex3Text": "The rule that only runs with --fps 25 lists cues whose in or out does not land on this picture's frame grid. Info does not block and does not touch the exit code; whether to nudge them onto the grid depends on who receives the file.",
+      "s3Note": "Re-run after fixing until the exit code is 0. Warnings may remain: that is your delivery call, not unfinished work.",
+      "s4Title": "--json and custom presets: wiring the check into the routine",
+      "s4JsonLabel": "--json emits the machine-readable report",
+      "s4JsonText": "The same report in machine-readable form, every threshold carrying its source. Fold it into your own pre-air script and \"did the check run\" stops being a matter of conscience and becomes a matter of exit code.",
+      "s4CustomLabel": "A custom preset must state all six rules",
+      "s4CustomText": "Pointing --preset at a .json requires all six rules written out, each with its source; miss one and it errors, because \"not judged\" and \"judged\" must not look alike in the report. Platform deliveries with a written spec belong on this path.",
+      "s4SameLabel": "The same validator as the interface",
+      "s4SameText": "The command judges the file on disk with the very validator the interface uses: whether the app is running changes nothing, no interface touched, no token read, no API key configured. If the two ever disagree, check first that both looked at the same file.",
+      "s5Title": "Where it sits in the pre-air routine",
+      "s5Lead": "Order matters: check judges form, not wording. Run check first and then rewrite wording widely, and the first run was for nothing.",
+      "s5Step1Label": "Term replacement first",
+      "s5Step1Text": "Replace names, organisations and domain terms up front. Wording changes line widths, so the layout layer only means something after replacement.",
+      "s5Step2Label": "Then diff the reference script to settle wording",
+      "s5Step2Text": "The word-level diff against the reference script settles whether the text matches the picture. After this step, no wide wording edits.",
+      "s5Step3Label": "Then run check to settle form",
+      "s5Step3Text": "Line counts, durations and structure get settled here. After exit code 0, touch the axis only; touching wording sends you back a step.",
+      "s5Step4Label": "Export and archive last",
+      "s5Step4Text": "Export, keep the aired version as the archive copy, date and version in the filename. From then on this file is not edited; problems found later go into a new version.",
+      "faq": {
+        "default": {
+          "q": "Is vv-default enough for self-published work?",
+          "a": "Yes. It sums breaches into per-rule counts and blocks nothing; the exit code only turns 1 on structural errors. The day a platform delivery arrives, switch preset and re-run: the file itself does not move."
+        },
+        "passed": {
+          "q": "Does exit code 0 mean ready to air?",
+          "a": "It means the form passed: nothing error-level in the structural layer, no breached cap in the chosen preset. Whether the wording matches the picture is the reference diff's job, whether terms are right is the term list's job. Three gates, each its own stretch of the road."
+        },
+        "windows": {
+          "q": "There is no vv command on Windows. Now what?",
+          "a": "The command line currently ships only with the macOS package, at Contents/Resources/bin/vv; the .cmd launcher Windows would need has no machine here to verify it, so nothing unverified was written. On Windows, run the same validator on the same file in the interface: the results match the command line."
+        },
+        "fps": {
+          "q": "Why did the frame-grid rule not run?",
+          "a": "An SRT carries no frame rate and no reference audio, so the rule cannot judge offline; it runs only with --fps, and only emits info without blocking. The spec's tolerance is three frames to begin with, and all the rule judges is whether landings sit on this picture's grid."
+        }
+      }
+    }
+  },
+  "meta": {
+    "precheck": {
+      "title": "Pre-air self-check: reading and fixing the vv check report",
+      "description": "The vv check report has a structural layer and a layout layer, and the exit code only watches error level; the three fixes of text, axis and preset; what --json and a custom six-rule preset are for; and the order of replace, diff, check, archive.",
+      "keywords": "vv check, subtitle check, exit code, subtitle preset, pre-air self-check, SRT errors"
+    }
+  }
+}
