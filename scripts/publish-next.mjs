@@ -4,8 +4,9 @@
  *
  * 队列目录里的东西是「已经写好、已经过目、但还没到发布日」的稿件。放进队列＝批准发布，
  * 到期那天由 .github/workflows/publish.yml 在云上调用本脚本应用、构建、校验、部署，
- * 所以作者电脑关着也不影响节奏。应用过的条目会被移出队列，之后再改这篇文章就改源码，
- * 不再走队列（队列是一次性的，不支持修订）。
+ * 所以作者电脑关着也不影响节奏。应用过的条目会被移出队列，之后再改这篇文章就直接改源码。
+ * 改造已发布的指南同样走这个队列：item.json 写 "mode": "update"，到期那天覆盖语言包里对应的叶子、
+ * 换掉页面（page.vue 可省略，省略则沿用现有页面）、更新 guides.ts 里那一条的 minutes/icon/updated。
  *
  * 一个条目的四个文件：
  *   item.json  { publishOn, slug, key, metaKey, minutes, icon, category, updated?, related[] }
@@ -169,6 +170,8 @@ for (const dirName of itemDirs) {
     continue
   }
   if (item.slug !== dirName) fail(dirName, `目录名与 item.slug 不一致（${item.slug}）`)
+  if (item.mode !== undefined && item.mode !== 'update') fail(dirName, `mode 只能是 "update"：${item.mode}`)
+  const UPDATE = item.mode === 'update'
   const due = FORCE || (DATE_RE.test(item.publishOn ?? '') && item.publishOn <= todayStr)
   if (!due) {
     pending.push({ dirName, publishOn: item.publishOn })
@@ -189,15 +192,21 @@ for (const dirName of itemDirs) {
       fail(dirName, `${lang}.json 解析失败：${e.message}`)
     }
   }
-  if (!fs.existsSync(pageFile)) fail(dirName, '缺 page.vue')
+  const existingPage = path.join(ROOT, 'app/pages/guides', `${item.slug}.vue`)
+  if (!UPDATE && !fs.existsSync(pageFile)) fail(dirName, '缺 page.vue')
   if (itemErrors.length) {
     errors.push(...itemErrors)
     continue
   }
 
   // 幂等：上一次跑已经应用并部署过、只是提交没推上去。移出队列即可，不再改源码。
-  if (knownSlugs.includes(item.slug) && fs.existsSync(path.join(ROOT, 'app/pages/guides', `${item.slug}.vue`))) {
+  if (!UPDATE && knownSlugs.includes(item.slug) && fs.existsSync(existingPage)) {
     alreadyApplied.push(dirName)
+    continue
+  }
+  if (UPDATE && (!knownSlugs.includes(item.slug) || !fs.existsSync(existingPage))) {
+    fail(dirName, 'mode=update 指向一篇还不存在的指南（改造对象必须已经发布）')
+    errors.push(...itemErrors)
     continue
   }
 
@@ -223,8 +232,13 @@ for (const dirName of itemDirs) {
     }
   }
   for (const lang of Object.keys(LOCALES)) {
-    if (getPath(locales[lang], `guides.${item.key}`) !== undefined) fail(dirName, `${lang}.json 里 guides.${item.key} 已存在`)
-    if (getPath(locales[lang], `meta.${item.metaKey}`) !== undefined) fail(dirName, `${lang}.json 里 meta.${item.metaKey} 已存在`)
+    if (UPDATE) {
+      if (getPath(locales[lang], `guides.${item.key}`) === undefined) fail(dirName, `mode=update 但 ${lang}.json 里没有 guides.${item.key}`)
+      if (getPath(locales[lang], `meta.${item.metaKey}`) === undefined) fail(dirName, `mode=update 但 ${lang}.json 里没有 meta.${item.metaKey}`)
+    } else {
+      if (getPath(locales[lang], `guides.${item.key}`) !== undefined) fail(dirName, `${lang}.json 里 guides.${item.key} 已存在`)
+      if (getPath(locales[lang], `meta.${item.metaKey}`) !== undefined) fail(dirName, `${lang}.json 里 meta.${item.metaKey} 已存在`)
+    }
   }
 
   const zhLeaves = leafPaths(patch.zh ?? {})
@@ -241,7 +255,7 @@ for (const dirName of itemDirs) {
       // 「<档位>」这类路径占位符不算 HTML，「<i>」算；@ 一律是链接消息前缀，站内文案一处都没用
       else if (RE_HTML_TAG.test(v)) fail(dirName, `${lang}.json 的 ${p} 被 vue-i18n 当 HTML，发布那天构建会失败：${v.slice(0, 40)}`)
       else if (v.includes('@')) fail(dirName, `${lang}.json 的 ${p} 含 @，vue-i18n 认作链接消息前缀（要写帧率就写「24fps 下约 20 帧」）`)
-      else if (getPath(locales[lang], p) !== undefined) fail(dirName, `${lang}.json 的 ${p} 会覆盖已有键`)
+      else if (!UPDATE && getPath(locales[lang], p) !== undefined) fail(dirName, `${lang}.json 的 ${p} 会覆盖已有键`)
     }
   }
   if (itemErrors.length) {
@@ -249,7 +263,9 @@ for (const dirName of itemDirs) {
     continue
   }
 
-  const source = fs.readFileSync(pageFile, 'utf8')
+  // 改造条目可以不带 page.vue：不带就沿用现有页面，只拿它来核对语言包里的键
+  const replacePage = fs.existsSync(pageFile)
+  const source = fs.readFileSync(replacePage ? pageFile : existingPage, 'utf8')
   if (!source.includes('<GuideShell')) fail(dirName, 'page.vue 没有用 <GuideShell>')
   if (!source.includes(`title-key="guides.${item.key}.title"`)) fail(dirName, `page.vue 的 title-key 必须是 guides.${item.key}.title`)
   if (!source.includes(`lead-key="guides.${item.key}.lead"`)) fail(dirName, `page.vue 的 lead-key 必须是 guides.${item.key}.lead`)
@@ -315,7 +331,11 @@ for (const dirName of itemDirs) {
   // —— 应用：页面、两份语言文件、指南清单、预渲染路由、sitemap ——
   const updated = item.updated ?? item.publishOn
   const entry = `  { slug: '${item.slug}', key: '${item.key}', category: '${item.category}', minutes: ${item.minutes}, icon: '${item.icon}', updated: '${updated}' },`
-  if (!/\n\] as const/.test(guidesTs)) fail(dirName, `${GUIDES_TS} 里找不到 "] as const"，无法追加条目`)
+  if (UPDATE) {
+    const entryRe = new RegExp(`^\\s*\\{ slug: '${escapeRe(item.slug)}',.*$`, 'm')
+    if (!entryRe.test(guidesTs)) fail(dirName, `${GUIDES_TS} 里找不到 ${item.slug} 的条目，无法更新`)
+    else guidesTs = guidesTs.replace(entryRe, entry)
+  } else if (!/\n\] as const/.test(guidesTs)) fail(dirName, `${GUIDES_TS} 里找不到 "] as const"，无法追加条目`)
   else guidesTs = guidesTs.replace(/\n\] as const/, `\n${entry}\n] as const`)
 
   for (const lang of Object.keys(LOCALES)) locales[lang] = merged[lang]
@@ -350,7 +370,7 @@ for (const dirName of itemDirs) {
     errors.push(...itemErrors)
     continue
   }
-  pagesToWrite.push({ slug: item.slug, source })
+  if (!UPDATE || replacePage) pagesToWrite.push({ slug: item.slug, source })
   knownSlugs.push(item.slug)
   applied.push({ dirName, slug: item.slug, publishOn: item.publishOn })
 }
