@@ -4,7 +4,7 @@
   "key": "handoff",
   "metaKey": "handoff",
   "minutes": 7,
-  "icon": "🎬",
+  "icon": "🤝",
   "category": "workflow",
   "related": ["srt-editing", "term-list"]
 }
