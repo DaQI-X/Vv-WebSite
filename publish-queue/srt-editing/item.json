@@ -1,0 +1,11 @@
+{
+  "mode": "update",
+  "publishOn": "2027-01-01",
+  "slug": "srt-editing",
+  "key": "srt",
+  "metaKey": "srtEditing",
+  "minutes": 7,
+  "icon": "⏱️",
+  "category": "subtitle",
+  "related": ["video-to-subtitles", "podcast-transcription"]
+}

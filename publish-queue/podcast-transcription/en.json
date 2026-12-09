@@ -1,0 +1,35 @@
+{
+  "guides": {
+    "podcast": {
+      "s6Title": "Two voices, one timeline: there is no speaker diarization",
+      "s6Lead": "The app does not do speaker diarization, and no export format has a speaker column. In a two-person conversation the timeline is one mixed stream.",
+      "s6SegLabel": "Cues are ordered by time, not by person",
+      "s6SegText": "Cues come out in time order, whoever spoke first. Nothing is tagged host or guest, and no cue carries a confidence score — how sure the machine was about a line is simply not in the file.",
+      "s6RefLabel": "Use a reference script to line the turns back up",
+      "s6RefText": "If you have an outline or a transcript, upload it as a reference: the result is compared against it character by character with differences highlighted, and that diff is usually enough to tell who said what when.",
+      "s6SplitLabel": "Attribution is yours to make, cue by cue",
+      "s6SplitText": "Work through the proofreading panel cue by cue; each suggestion is accepted or skipped as a whole segment. Speaker labels and credits get added in the text version after export.",
+      "s6Note": "Two routes both work for a who-said-what deliverable: add credits by content after export, or pull out only the lines you want to quote — you do not have to label the whole episode.",
+      "s7Title": "Where proofreading suggestions come from",
+      "s7Lead": "Each mode produces one round of suggestions, and you decide on every one. Knowing the source tells you which mistakes it can catch and which it cannot.",
+      "s7LocalLabel": "Local proofreading: an error table plus a dictionary",
+      "s7LocalText": "46 built-in mishearing pairs are replaced on a hit, and 10 usage distinctions are only flagged because both words are valid. On top of that the built-in dictionary — over 260,000 words and 30,000 idioms — supplies definitions only; it never rewrites your text.",
+      "s7AiLabel": "AI proofreading: definitions go into the prompt",
+      "s7AiText": "AI proofreading pulls two-to-four-character words out of the text, looks them up, and puts at most 20 definitions into the prompt as reference; the 10 distinctions go in too, for the model to judge by meaning. What the model sees is the dictionary, not your terminology list.",
+      "s7AcceptLabel": "Accepting is per segment",
+      "s7AcceptText": "A suggestion is accepted or skipped for the whole segment — there is no half-cue edit. Each difference comes with an explanation, and only after you accept does that segment actually change.",
+      "s7MissLabel": "What it cannot catch",
+      "s7MissText": "Personal names, brands and show jargon are not in the mishearing table, so local proofreading leaves them alone. That class belongs to the reference diff: a word the table does not know is reported as a difference as it stands.",
+      "s7Note": "Only AI proofreading needs the network and costs tokens; local proofreading and reference comparison run offline with no key configured.",
+      "s8Title": "Three moves on the timeline",
+      "s8Lead": "Podcast subtitle problems are mostly timing, not wording. The axis-shift control on the toolbar handles the whole track; the right-click menu on a row handles one cue.",
+      "s8ShiftLabel": "Axis shift: move the whole track",
+      "s8ShiftText": "When the intro was trimmed and the whole track runs early, type a number of seconds into axis shift on the toolbar (0.2 or -1.5 both work) and the entire track moves together. Distances between cues do not change, so the opposite number is an exact undo.",
+      "s8DeleteLabel": "Deleting leaves a gap",
+      "s8DeleteText": "Deleting a cue takes it off the axis; the previous cue does not stretch to fill and later rows do not move up. Check whether the next cue's start needs adjusting; to pull everything forward, use axis shift.",
+      "s8RightLabel": "Six actions on right-click",
+      "s8RightText": "Right-click a row: edit this cue's start and end, set start to playhead, set end to playhead, split at caret, merge with next, delete this cue. Splitting and merging both change dwell time, so run check again afterwards.",
+      "s8Note": "These moves only touch timing and segmentation, never the recognised words. To change the words, go back to proofreading."
+    }
+  }
+}

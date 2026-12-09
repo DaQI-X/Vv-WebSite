@@ -1,0 +1,11 @@
+{
+  "mode": "update",
+  "publishOn": "2027-01-08",
+  "slug": "podcast-transcription",
+  "key": "podcast",
+  "metaKey": "podcastTranscription",
+  "minutes": 7,
+  "icon": "🎙️",
+  "category": "start",
+  "related": ["video-to-subtitles", "srt-editing"]
+}

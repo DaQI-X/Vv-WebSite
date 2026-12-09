@@ -1,0 +1,11 @@
+{
+  "mode": "update",
+  "publishOn": "2027-01-05",
+  "slug": "video-to-subtitles",
+  "key": "video",
+  "metaKey": "videoToSubtitles",
+  "minutes": 7,
+  "icon": "🎬",
+  "category": "start",
+  "related": ["srt-editing", "podcast-transcription"]
+}

@@ -1,0 +1,34 @@
+{
+  "guides": {
+    "srt": {
+      "s7Title": "Switching formats: what each one drops",
+      "s7Lead": "The six export formats are not interchangeable; every conversion drops a layer. Decide what the recipient will do with the file before you pick.",
+      "s7VttLabel": "VTT: adds position and style",
+      "s7VttText": "VTT separates milliseconds with a dot and can carry position and style cues. Going from SRT to VTT is the easy direction; the reverse is not, because SRT has nowhere to keep position or style.",
+      "s7TsvLabel": "TSV: start time only",
+      "s7TsvText": "One row per cue, tab separated, start timecode and no end. It is for checking order and pacing in a spreadsheet, not for importing into software.",
+      "s7JsonLabel": "JSON: numeric seconds, no confidence",
+      "s7JsonText": "Times are numeric seconds, which is convenient for scripts. There is no confidence field in the report, so do not expect to read \"how sure is this cue\" out of the JSON.",
+      "s7MdLabel": "MD: timecodes floored to seconds",
+      "s7MdText": "Export floors timecodes to whole seconds. Good for a reading copy or an archive, bad for re-import: every cue would land on a whole second.",
+      "s7Note": "So settle the purpose first: SRT for a timeline, VTT for a web player, TXT or MD for people to read.",
+      "s8Title": "What an SRT reference script loses",
+      "s8Lead": "The word-level diff against a reference script is the backbone of proofing, but the reference itself drops information. SRT is the most convenient reference and the easiest to over-trust.",
+      "s8NormalLabel": "Normalised before the diff",
+      "s8NormalText": "Whitespace and fixed punctuation are normalised first, so those differences never surface. How loosely the script was spaced does not change the result.",
+      "s8KeepLabel": "Not normalised",
+      "s8KeepText": "Case and full/half width are not folded: CCTV in the script against cctv in the file is reported as a difference for you to judge.",
+      "s8UseLabel": "What SRT drops",
+      "s8UseText": "With an SRT reference, duplicate lines are merged and timecodes take no part in the diff. It is for comparing wording, not timing: leave timing to vv check.",
+      "s9Title": "Beyond the three presets: write your own",
+      "s9Lead": "The three built-in presets cover common delivery specs. When a platform hands you written requirements, a .json preset of your own is more accurate.",
+      "s9RulesLabel": "State all six rules",
+      "s9RulesText": "Pointing --preset at a .json requires all six rules written out with their sources; miss one and it errors, because \"not judged\" and \"judged\" must not look alike in the report.",
+      "s9GapLabel": "The gap rule ships off",
+      "s9GapText": "Whether neighbours must leave a gap is off in all three presets: flagging your own legitimate output red across the board is worse than missing it. To enforce it, set it to error in your own preset.",
+      "s9FpsLabel": "The frame-grid rule needs --fps",
+      "s9FpsText": "An SRT carries no frame rate, so whether landings sit on the frame grid cannot be judged offline. It runs only with --fps, and only emits info without blocking.",
+      "s9Note": "Keep your own preset together with its sources: next time someone asks why a cue was flagged, the cite and source in the report are the answer."
+    }
+  }
+}

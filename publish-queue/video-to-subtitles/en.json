@@ -1,0 +1,26 @@
+{
+  "guides": {
+    "video": {
+      "s6Title": "Tiers and transcription mode: two local models, plus a cloud route",
+      "s6Lead": "Two things in Settings → Transcription set the ceiling on subtitle quality: the local model tier and the transcription mode.",
+      "s6FastLabel": "Fast tier (base)",
+      "s6FastText": "Measured at roughly 5–9 seconds per minute of audio. Good enough for quiet single-speaker Mandarin; you still get the occasional homophone that changes the meaning, such as 英雄觉醒在即 heard as 英雄绝性在急.",
+      "s6PreciseLabel": "Precise tier (small)",
+      "s6PreciseText": "It got both spots right on the same clip. The cost is about 2.8 times the time (roughly 15–17 seconds per minute of audio) plus an extra ~486MB download the first time; the engine restarts once after you save.",
+      "s6CloudLabel": "Cloud first: three providers, your own key",
+      "s6CloudText": "Switch the mode to cloud-first and the audio goes to the provider configured in your profile — an OpenAI-compatible endpoint, MiniMax, or iFlytek (recording-file transcription model). That route needs a key first, and the provider bills you.",
+      "s6Note": "Before switching tier or mode, settle one question: may this material leave the machine? Neither local tier touches the network; the cloud route sends the audio itself.",
+      "s7Title": "Wiring it into scripts: exit codes, pipes and a machine-readable report",
+      "s7Lead": "The command line is not only for humans. Batch jobs decide whether a run succeeded from three things.",
+      "s7ExitLabel": "Exit codes separate 'judged' from 'never ran'",
+      "s7ExitText": "0 means success, 1 means this job failed (for check: there are error-level findings), 2 means the command itself was wrong, 3 means it could not reach the app, and 130 means Ctrl-C interrupted it and cancelled the job. check only uses 0 / 1 / 2.",
+      "s7PipeLabel": "No -o means standard output",
+      "s7PipeText": "Without -o, vv transcribe writes the subtitles to stdout and progress to stderr, so vv transcribe a.mp4 > a.srt works and the pipe stays clean.",
+      "s7JsonLabel": "--json is the copy scripts read",
+      "s7JsonText": "vv check --json prints a structured report: every out-of-spec cue carries its cite and source, and the thresholds come with their own provenance. The whole report goes to stdout; only failures speak on stderr.",
+      "s7McpLabel": "The three mcp tools listen on no port",
+      "s7McpText": "vv mcp is a stdio service for agent clients. Its transcribe / check / export tools forward to the same subcommands and exporter, so an agent gets word for word what you would get in a terminal. Only transcribe needs the app running.",
+      "s7Note": "What comes out of transcription is still raw recognition. Put vv check after export and before archiving in your script; do not read 'it finished' as 'it can air'."
+    }
+  }
+}
