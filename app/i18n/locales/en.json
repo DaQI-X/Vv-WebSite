@@ -47,6 +47,11 @@
       "title": "Try online: audio to text in your browser - Vv Transcribe",
       "description": "No-install online trial: audio is transcribed locally inside your browser and never uploaded. Chinese and English, clips up to 3 minutes, editable with SRT / TXT export; use the desktop app for proofreading and more formats.",
       "keywords": "online transcription,audio to text,browser transcription,free trial,Whisper online"
+    },
+    "linebreak": {
+      "title": "Subtitle line breaks and reading speed: lines per cue, characters per line, duration",
+      "description": "Two lines per cue is quoted from clause 9.4b of the broadcast standard; 15 or 16 characters per line is only a conservative line from second-hand sources. This guide lays out the six figures in the three built-in presets, with their sources, and how to run vv check before delivery.",
+      "keywords": "subtitle line breaks,characters per line,reading speed,subtitle duration,vv check,broadcast subtitle standard,subtitle preset"
     }
   },
   "common": {
@@ -873,6 +878,127 @@
         "free": {
           "q": "Does podcast transcription cost money?",
           "a": "Local transcription is free with no per-minute billing. AI proofreading uses the API you configured yourself at a small token cost."
+        }
+      }
+    },
+    "linebreak": {
+      "title": "Line breaks and reading speed: where the six thresholds come from",
+      "lead": "Lines per cue, characters per line, how long a cue stays up, how many characters a second - those four numbers pull against each other. This guide lays out every figure in the three built-in presets, says which ones are quoted from a standard and which are second-hand, and then shows how to run vv check before delivery.",
+      "fit": "For: subtitles going to a platform or to broadcast, where you need line-break and timing rules you can account for.",
+      "s1Title": "Start with one measurement: can the line be read in time",
+      "s1Lead": "Line breaking is not a taste question, it is a time question. Nobody reads faster because the layout looks nice. A cue has to be finished inside the seconds it is on screen; if it is not, the next line's information is lost.",
+      "s1Math": "So judge a cue by **character count and duration together**: characters divided by seconds is the reading speed the cue demands, written in the industry as characters per second, with punctuation and spaces counted. Duration itself has a floor and a ceiling - too short to read, too long and it sits on top of the next line.",
+      "s1ExampleTitle": "One cue of 15 characters",
+      "s1Example": "**15 characters ÷ 1.5 seconds = 10 per second.** The adult ceiling in all three presets is 9 per second, punctuation included, so this cue is over: stretch it past 1.7 seconds or split it into two.",
+      "s1Note": "How you count changes the answer too: the count is by code point, spaces and punctuation count as characters, and inline markup such as italic tags is stripped first. The same cue can come out two or three characters apart depending on whether you counted before or after stripping.",
+      "s2Title": "Three presets, six numbers",
+      "s2Lead": "The app ships three preset files. vv-default is the default: it reports but never blocks. broadcast-cn is for delivery to Chinese broadcast, netflix-cjk for delivery to streaming. All three judge the same six rules - only the numbers and whether they block differ.",
+      "tbl": {
+        "thRule": "Rule",
+        "thDefault": "vv-default (advisory)",
+        "thBroadcast": "broadcast-cn (blocking)",
+        "thNetflix": "netflix-cjk (blocking)",
+        "row": {
+          "lines": {
+            "label": "Lines per cue",
+            "vvDefault": "max 2, summary only",
+            "broadcastCn": "max 2, over = error",
+            "netflixCjk": "max 2, over = error"
+          },
+          "chars": {
+            "label": "Characters per line",
+            "vvDefault": "16, summary only",
+            "broadcastCn": "15, over = error",
+            "netflixCjk": "16, over = error"
+          },
+          "duration": {
+            "label": "On-screen duration",
+            "vvDefault": "1-7 s, summary only",
+            "broadcastCn": "1-7 s",
+            "netflixCjk": "5/6 s (about 20 frames at 24fps) to 7 s"
+          },
+          "speed": {
+            "label": "Reading speed",
+            "vvDefault": "9 chars/s, summary only",
+            "broadcastCn": "9 chars/s",
+            "netflixCjk": "9 chars/s"
+          },
+          "gap": {
+            "label": "Gap between cues",
+            "vvDefault": "off",
+            "broadcastCn": "off, 0.08 s kept as a spare threshold",
+            "netflixCjk": "off"
+          },
+          "frame": {
+            "label": "Frame grid",
+            "vvDefault": "not judged",
+            "broadcastCn": "only with --fps, advisory",
+            "netflixCjk": "not judged"
+          }
+        }
+      },
+      "s2Note": "**None of these presets claims to be the official red line.** On characters per line, clause 9.4c of the NRTA standard only says the maximum width of the Chinese source subtitles may be used as a reference - it gives no number. Netflix's own style guide sits behind a partner login. So every figure here is the smaller of what the second-hand write-ups say, and each message in a report prints its own source rather than passing a paraphrase off as the original text.",
+      "s3Title": "Two lines per cue is quoted; characters per line is a conservative line",
+      "s3HardLabel": "Lines per cue: there is original text",
+      "s3HardText": "Clause 9.4b of the Standards for External Translation of Radio and Television Programs says one line per cue for dialogue subtitles, never more than two. All three presets judge against two lines and report an error above it. It is the only one of the six rules that can point straight at the standard.",
+      "s3SoftLabel": "Characters per line: the standard gives no number",
+      "s3SoftText": "Clause 9.4c of the same standard never states a character count. The 15 comes from the 4:3 guidance (\"20 or 21 for 16:9, 15 for 4:3\"); because it is the smallest figure among the sources, it was taken as the conservative line in broadcast-cn. netflix-cjk uses 16: the Traditional Chinese write-up says 16 (up to 18 for same-language SDH), the Simplified one says 21, and where two sources disagree the smaller one wins.",
+      "s3CountLabel": "What counts as one character",
+      "s3CountText": "Count by code point, count spaces and punctuation, strip inline markup such as italic tags before counting. The character count shown in the app and the one vv check uses come from the same function, so you will never get 15 on screen and 16 in the report.",
+      "s3TipTitle": "Different aspect ratio, different number",
+      "s3TipText": "15 leaves room for a 4:3 frame. If the programme is 16:9 and the subtitles sit in the lower third safe area, the 21-character set is defensible too - but agree it with whoever receives the file, not after the delivery comes back.",
+      "s4Title": "Duration and reading speed have to be solved together",
+      "s4Lead": "The two rules pull on each other: once the character count is fixed there is a floor on duration, and once the duration is fixed there is a ceiling on characters. All three presets judge adults at 9 characters per second; the sources give 7 for children's programming.",
+      "s4SpeedLabel": "Where the reading-speed ceiling comes from",
+      "s4SpeedText": "Nine characters per second, punctuation included, is not in the NRTA standard. It is taken from wetranscriber's paraphrase of the Netflix Chinese subtitle design guide (November 2023): at most 9 characters per second for adult programmes, 7 for children. The same-language SDH write-up relaxes that to 11 and 9.",
+      "s4DurationLabel": "The duration floor and ceiling",
+      "s4DurationText": "From the same paraphrase: a cue should not stay longer than 7 seconds and not shorter than 1. broadcast-cn copies 1-7 seconds. netflix-cjk takes 5/6 of a second (about 20 frames at 24fps) as its floor, because that is the figure in the Traditional Chinese write-up. Set min back to 1 if you want the other reading.",
+      "s4Formula": "Work the floor backwards: **duration ≥ characters ÷ 9**, then take the larger of that and the preset's floor, capped at 7 seconds.",
+      "s4Example": "A 14-character line: 14 ÷ 9 ≈ **1.56 seconds**, which is above the 1-second floor, so that cue needs at least 1.6 seconds on screen. The same line at 8 characters: 8 ÷ 9 ≈ 0.9 seconds, so the floor of 1 second governs - **for short cues the limit is \"never under 1 second\", not reading speed.**",
+      "s5Title": "Back in the app, four moves",
+      "s5Lead": "Once the thresholds make sense, the work is two things: breaking lines and moving timings. A fresh transcript typically runs thirty or forty characters per cue - that is the normal shape of transcription, not a layout.",
+      "s5SplitLabel": "Split",
+      "s5SplitText": "Split a long cue where the sentence breaks, then give each half its own start and end. Cut at a meaning pause; do not leave \"but\" standing on its own.",
+      "s5MergeLabel": "Merge",
+      "s5MergeText": "Two short cues making one point can be merged. After merging, watch characters per line and duration so the reading speed does not climb.",
+      "s5TimingLabel": "Move the timings",
+      "s5TimingText": "Start and end times are edited right in the row. Whether you leave a gap between one cue ending and the next starting is not enforced by the app (section 7 explains why), but the party receiving your file may enforce it.",
+      "s5CountLabel": "Read the counter",
+      "s5CountText": "Whether you look at the count in the interface or run the checker in a terminal, the number comes from the same place, so the two never disagree.",
+      "s5WarnTitle": "A wall of red on a first draft is normal",
+      "s5WarnText": "Judge a raw transcript with broadcast-cn and almost everything turns red - thirty or forty characters per cue is what transcription produces. Look at the vv-default summary first, split the long cues and fix the timings, then switch to a delivery preset.",
+      "s6Title": "Run vv check before delivery",
+      "s6Lead": "vv check judges the file on disk using the same validator the interface uses. It does not need the app running, does not touch the interface, does not read a token and needs no API key.",
+      "s6ExitZeroNum": "0",
+      "s6ExitZeroText": "No error-level findings. warn and info never block, so the code is still 0.",
+      "s6ExitOneNum": "1",
+      "s6ExitOneText": "There is an error-level finding - either a subtitle genuinely would not reach the screen, or a delivery preset's threshold has been crossed.",
+      "s6ExitTwoNum": "2",
+      "s6ExitTwoText": "The command itself was wrong: a preset name outside the three built-ins, something that is not a positive number after --fps, or a transcribe flag handed to check.",
+      "s6Note": "Besides the three built-in names, **--preset also takes a path to a .json file**, and a custom preset must define all six rules - leave one out and it errors, because \"not judged\" and \"judged\" must not look the same in a report. Whether the file is SRT or VTT is detected from its content, so there is nothing to declare; --json produces the machine-readable report, thresholds and sources included.",
+      "s6MacNote": "This command-line tool currently ships only in the macOS package, at Contents/Resources/bin/vv, which is also where the Homebrew cask points. There is no Windows version yet: that side needs a .cmd launcher, and there was no machine here able to verify one, so nothing unverified was written.",
+      "s7Title": "Two rules that are deliberately off",
+      "s7Lead": "Two of the six are off by default. Not an oversight - either they cannot be judged offline, or judging them would flag legitimate output.",
+      "s7GapLabel": "The 0.08 second gap: off by default",
+      "s7GapText": "The common practice is to leave two frames between adjacent cues (0.08 seconds at 25fps). The app's timeline only guarantees that array order equals time order and that neighbours do not overlap; it does not guarantee a gap. Turn the rule on and the app's own valid output gets painted red, so minGap is written as off in all three presets. Change it to error if you want it judged.",
+      "s7FrameLabel": "The three-frame tolerance: cannot be judged offline",
+      "s7FrameText": "Clause 9.3 of the NRTA standard says appearance and disappearance must be within three frames, but that is measured against the picture. An SRT file carries neither a frame rate nor a reference audio track, so the rule cannot be judged offline. With --fps the only thing that can run is \"this timecode does not land on this programme's frame grid\", and it is an advisory, not a blocker - the tolerance in 9.3 is three frames anyway.",
+      "faq": {
+        "draft": {
+          "q": "Can I judge a raw transcript with a delivery preset?",
+          "a": "Not usefully. Thirty or forty characters per cue is normal for a transcript, and broadcast-cn will fill the screen with red. Read the vv-default summary, split the long cues, fix the timings, then switch to a delivery preset."
+        },
+        "conflict": {
+          "q": "15, 16 or 21 characters - which should I follow?",
+          "a": "Ask the party receiving the file which table they use. Clause 9.4c gives no number; 15 and 16 are conservative picks from second-hand write-ups, and 21 belongs to the 16:9 set. If they differ, change the preset to match the requirement instead of arguing from the documentation."
+        },
+        "kids": {
+          "q": "Children's programming needs 7 characters per second - how do I set that?",
+          "a": "Copy a preset, set readingSpeed.maxCharsPerSecond to 7, and point --preset at that .json path. A custom preset must define all six rules; leave one out and it errors immediately."
+        },
+        "fps": {
+          "q": "Where do I get the number for --fps?",
+          "a": "From the programme itself. 25, 23.976 and 29.97 are the usual delivery rates and you can read them in the editing software's sequence settings or the source file's metadata. It only affects the frame-grid advisory; the other five rules judge the same way without it."
         }
       }
     }

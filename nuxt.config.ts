@@ -49,7 +49,7 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      routes: ['/try', '/about', '/terms', '/en/try', '/en', '/en/about', '/en/terms', '/en/docs', '/en/privacy', '/en/guides', '/en/guides/video-to-subtitles', '/en/guides/srt-editing', '/en/guides/podcast-transcription'],
+      routes: ['/try', '/about', '/terms', '/en/try', '/en', '/en/about', '/en/terms', '/en/docs', '/en/privacy', '/en/guides', '/en/guides/video-to-subtitles', '/en/guides/srt-editing', '/en/guides/podcast-transcription', '/guides/subtitle-line-breaks', '/en/guides/subtitle-line-breaks'],
     },
   },
   vite: {

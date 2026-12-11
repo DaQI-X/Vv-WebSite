@@ -16,6 +16,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://vvscribe.com/guides/subtitle-line-breaks/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://vvscribe.com/guides/video-to-subtitles/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -64,6 +69,11 @@
     <loc>https://vvscribe.com/en/guides/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vvscribe.com/en/guides/subtitle-line-breaks/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vvscribe.com/en/guides/video-to-subtitles/</loc>
