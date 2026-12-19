@@ -60,7 +60,8 @@ scripts/
    本地连跑就 `rm -rf .output && pnpm run generate && node scripts/verify-site.mjs`。
 4. **版本号与体积数字是手工同步的。** 单一来源只有 `nuxt.config.ts` 的 `appVersion`，读取点五处
    （`CTASection` / `AppFooter` / `about` / `guides/index` / `useDownload`）。指南正文里的版本号和
-   "311MB / 148MB / 103 MiB" 这类数字是**散在语言包里的字符串**，应用发版不会自动带上它们——
+   "安装包 XXXMB / 模型 148MB / 103 MiB" 这类数字是**散在语言包里的字符串**（安装包那三个数每次跟版都要改，
+   见 `install.diskText`），应用发版不会自动带上它们——
    每次应用发版后要人工扫一遍已发布页与队列稿，尤其那些"没有 X / 不支持 X"的排他陈述。
 
 5. **定时链那一步会拦"没被忽略的文件"。** `publish.yml` 的 `Decide whether to build` 只放行
