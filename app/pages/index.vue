@@ -26,7 +26,7 @@
 const { t } = useI18n()
 
 // 与 faq.items 下的子键一一对应；顺序就是页面上的问答顺序
-const faqIds = ['pricing', 'offline', 'privacy', 'formats', 'accuracy', 'language', 'export', 'download']
+const faqIds = ['pricing', 'offline', 'privacy', 'formats', 'accuracy', 'language', 'uiLang', 'export', 'download']
 
 useSeoMeta({
   title: () => t('meta.home.title'),

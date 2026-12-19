@@ -92,7 +92,7 @@
         },
         "script": {
           "q": "报告正文是中文的，脚本还能用 --json 吗？",
-          "a": "按字段走，别按那句话走：layer、level、rule 与 summary 里那三个计数是稳定的，preset.rules 每条阈值连 cite 与 source 一起带着。工具本身没有英文版，所以 message、checked、skipped 出来都是中文，那几栏是给人看的。"
+          "a": "按字段走，别按那句话走：layer、level、rule 与 summary 里那三个计数是稳定的，preset.rules 每条阈值连 cite 与 source 一起带着。message、checked、skipped 那几栏是给人看的：命令行那一侧不读设置里的界面语言，界面切成英文，报告出来的文字仍是中文。"
         },
         "rerun": {
           "q": "改完要不要重跑整份？",

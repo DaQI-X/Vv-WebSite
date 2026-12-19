@@ -92,7 +92,7 @@
         },
         "script": {
           "q": "The report prose is Chinese. Can a script still use --json?",
-          "a": "Key on the fields, not the sentences: layer, level, rule and the three counters in summary are stable, and preset.rules carries every threshold with its cite and source. The tool itself has no English version, so message, checked and skipped come out in Chinese; those columns are for a human to read."
+          "a": "Key on the fields, not the sentences: layer, level, rule and the three counters in summary are stable, and preset.rules carries every threshold with its cite and source. The message, checked and skipped text is for a human to read: the command-line path never reads the interface language from Settings, so those strings stay Chinese even when the app is set to English."
         },
         "rerun": {
           "q": "Do I have to re-run the whole file after a fix?",
