@@ -81,6 +81,10 @@ node scripts/verify-site.mjs  # 对着产物断言；先确保 .output 是这一
 pnpm run preview
 ```
 
-`scripts/deploy.sh` 是应急通道（CI 挂了 / Secrets 没配 / 要先出个预览）。它和 CI 的**差别要说清**：
-只跑 generate 然后直传，不跑 `verify-site.mjs`，而且 `package.json` 的 `generate` 不含 `try:models`，
-手工传容易把 `/try` 的模型留在上一版。用它之前先自己把这两步补齐。
+`scripts/deploy.sh` 是应急通道（CI 挂了 / Secrets 没配 / 要先出个预览）。它现在按顺序跑
+`try:models` → `rm -rf .output` → `generate` → `verify-site.mjs` → 直传，任何一道红都不上传——
+前两道是 2026-12-19 补的（原来只跑 generate 就直传，而 `package.json` 的 `generate` 不含 `try:models`，
+手工传很容易把 `/try` 的模型留在上一版）。**仍有一处差别**：`deploy.yml` 那道「官网 `appVersion`
+必须能在应用仓库找到对应 Release」的核对脚本不做（它要打 GitHub API），所以手工传生产之前自己看一眼
+`nuxt.config.ts` 那个数——写一个还没发出去的版本，官网就是在宣传不存在的东西。用完记得把提交并到
+`main`，让 CI 产物和仓库对上。

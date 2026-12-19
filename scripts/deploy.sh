@@ -5,6 +5,9 @@
 # 这个脚本留作应急通道（CI 跑不动、Secrets 没配、要先出 dev 预览时手工传）。手工传 main 的内容
 # 来自本地工作区而不是 git main，用完记得把提交并到 main，让 CI 产物和仓库对上。
 #
+# 2026-12-19 起这条通道与 CI 的差别只剩「谁跑的」：取 /try 模型、生成、verify 三道都在，
+# 因为少任何一道都是「传上去才知道坏了」——所以挂了就别传，而不是传上去再改。
+#
 #   ./scripts/deploy.sh              部署到 dev 分支 → https://dev.vv-transcribe.pages.dev（预览）
 #   ./scripts/deploy.sh main         部署到 main 分支 = 生产 https://vvscribe.com
 #   ./scripts/deploy.sh main --yes   跳过交互确认（仅在已明确同意这次部署时使用）
@@ -34,8 +37,20 @@ if [ "$CONFIRM" != "--yes" ]; then
   fi
 fi
 
+echo "==> pnpm run try:models"
+# 缺这一棒线上 /try 会 404 模型文件（模型不进 git，产物在 app/public/try-models/）。
+# scripts/.model-cache 命中时不联网，所以挂了基本等于「这台机器既没有缓存也没有网络」——
+# 那种情况下传上去的是一份 /try 坏掉的产物，宁可不动。
+pnpm run try:models
+
 echo "==> pnpm run generate"
+# 先清掉上一轮的产物：verify-site.mjs 只看 .output/public 存在与否、不看新旧，
+# 构建半途失败时它会拿旧那一份比，报出一整张「指南缺失」的假清单（也放行了不该放行的东西）。
+rm -rf .output
 pnpm run generate
+
+echo "==> node scripts/verify-site.mjs"
+node scripts/verify-site.mjs
 
 echo "==> 上传 .output/public 到 $BRANCH（$TARGET）"
 # 与 CI 的 deploy.yml 用同一个来源：wrangler 是 devDependency，版本钉在 package.json、
