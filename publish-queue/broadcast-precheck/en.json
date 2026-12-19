@@ -84,7 +84,7 @@
         },
         "windows": {
           "q": "There is no vv command on Windows. Now what?",
-          "a": "The command line currently ships only with the macOS package, at Contents/Resources/bin/vv; the .cmd launcher Windows would need has no machine here to verify it, so nothing unverified was written. There is no run-check button in the interface to stand in for it either, so on Windows this pass is still a manual one, cue by cue against the same preset."
+          "a": "From 1.3.0 the Windows package carries one too: vv.cmd, under resources\\bin\\ inside the install folder. That folder is not on PATH, so use the full path or add it yourself. The mac launcher has been in the package since 1.2.0, at Contents/Resources/bin/vv. The Windows one has not been run on a real machine - a .cmd has no executable shape on macOS, so its arithmetic and line endings were checked against the source instead. There is no run-check button in the interface to stand in for it either, so until that real run happens the safer path on Windows is manual, cue by cue against the same preset."
         },
         "fps": {
           "q": "Why did the frame-grid rule not run?",

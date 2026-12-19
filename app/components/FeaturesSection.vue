@@ -16,7 +16,7 @@
       </div>
 
       <!-- 进阶那条单独成横条，不是第 10 张卡：人群不同（技术集成 vs 日常使用），排在 3×3 之后更像「另外一回事」。
-           文案自带那四条边界（仅 macOS / 默认关 / 只绑 127.0.0.1 / 关着时端口不存在），少一条就是过头话。 -->
+           文案自带那四条边界（Windows 那支还没真机验过 / 默认关 / 只绑 127.0.0.1 / 关着时端口不存在），少一条就是过头话。 -->
       <div class="mt-10 md:mt-12 rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
         <div class="min-w-0">
           <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">{{ t('features.advanced.title') }}</h3>
